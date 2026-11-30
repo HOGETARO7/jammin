@@ -316,6 +316,10 @@
   .qa-body { padding: 2px 20px 18px; line-height: 1.9; }
   .qa-body p { margin: 0 0 10px; }
   .qa-body p:last-child { margin-bottom: 0; }
+  .qa-acc { scroll-margin-top: 84px; }
+  .qa-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .qa-index a { display: inline-block; padding: 6px 12px; border: 1px solid rgba(46,83,57,.35); border-radius: 999px; color: var(--green); background: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .qa-index a:hover, .qa-index a:focus-visible { background: rgba(46,83,57,.08); }
   @media print {
     header.site, .map2d-embed, .cta-btn { display: none !important; }
     body { background: #fff; }
@@ -426,7 +430,7 @@
 <header class="site">
   <div class="bar">
     <div class="logo">能登里山研修<small>SATOYAMA TRAINING IN NOTO</small></div>
-    <nav class="main">
+    <nav class="main" aria-label="メインナビゲーション">
       <a href="#issue">2つの「不」</a>
       <a href="#program">プログラム</a>
       <a href="#merit">企業のメリット</a>
@@ -873,8 +877,9 @@
       <div class="en">Q&amp;A</div>
       <h2>よくある質問</h2>
       <p class="sec-lead">導入を検討する企業の方から、よくいただく疑問にお答えします。</p>
+    <nav aria-label="質問一覧"><ul class="qa-index"><li><a href="#q1">素人の手伝い</a></li><li><a href="#q2">肉体労働は逆効果？</a></li><li><a href="#q3">効果はある？</a></li><li><a href="#q4">なぜ能登？</a></li><li><a href="#q5">お金になる？</a></li><li><a href="#q6">本当に解消？</a></li><li><a href="#q7">医学的データ</a></li><li><a href="#q8">なぜ林業？</a></li><li><a href="#q9">現場の邪魔？</a></li><li><a href="#q10">本当に儲かる？</a></li><li><a href="#q11">事故時の責任</a></li></ul></nav>
     </div>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q1">
       <summary class="qa-head">Q. 素人が林業の現場で手伝えることはあるのですか？ 伐採なんて無理では？</summary>
       <div class="qa-body">
         <p>おっしゃる通り、チェーンソーで立木を倒す「伐採」は、資格と経験が要るプロの仕事です。危ないので、参加者には行わせません。</p>
@@ -882,21 +887,21 @@
         <p>参加者は「プロの代わり」ではありません。現地の従事者の指導の下で補助作業を担い、プロが専門作業に集中できる状態をつくる存在です。さらに参加費の60%が従事者へ還元されるので、プロの仕事そのものを支える原資にもなります。人手と対価、二つの面で現場を支える設計です。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q2">
       <summary class="qa-head">Q. 疲れている社員に肉体労働をさせるのは、逆効果では？</summary>
       <div class="qa-body">
         <p>この研修は「働かせる」プログラムではありません。林業体験に加えて、里山の暮らしに身を置くこと、デジタルデトックス、そして測定と振り返りまでを一つの流れとして設計しています。森で体を動かす時間は、その一部です。</p>
         <p>都会の疲れの正体は、体の疲れよりも、通知と締切に追われ続ける頭の疲れだと言われます。作業の負荷は指導者と相談しながら調整でき、無理をさせることはありません。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q3">
       <summary class="qa-head">Q. 効果は本当にあるのですか？</summary>
       <div class="qa-body">
         <p>正直にお答えします。森林環境が短期のストレス回復に効くことは、複数の研究をまとめたメタ分析でも支持されています。一方で、長期的な効果まで科学的に確立しているわけではありません。</p>
         <p>だからこそ本プログラムは、参加前後の測定と振り返りを組み込んでいます。「効いた気がする」で終わらせず、企業の健康経営の取り組みとして説明できる形を目指します。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q4">
       <summary class="qa-head">Q. なぜ能登でなければいけないのですか？ 近場の森ではだめなのですか？</summary>
       <div class="qa-body">
         <p>近場の森でも、森林の効果そのものは得られます。能登を選ぶ理由は、効果の先にあります。</p>
@@ -904,7 +909,7 @@
         <p>さらに2024年の能登半島地震からの復興の途上にあり、研修の参加費が地域に落ちること自体が、復興を支える力になります。都心の企業にとっても、ESGや地域連携の文脈で説明しやすい舞台です。癒やしの場であると同時に、必要とされている場所であること。それが能登である理由です。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q5">
       <summary class="qa-head">Q. 事業として、お金になるのですか？</summary>
       <div class="qa-body">
         <p>構造はシンプルです。1回の研修は10名×50万円で、売上は500万円。その60%にあたる300万円を、指導にあたる林業従事者へ還元します。残りの40%で、宿泊・食・移動・指導体制・測定などの運営をまかないます。</p>
@@ -912,7 +917,7 @@
         <p>企業側の物差しでは、休職者1人の損失が約422万円と試算されています。1人50万円の予防投資は、その損失の8分の1以下です。「高い研修」ではなく「安い予防」として説明できる価格に設計しています。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q6">
       <summary class="qa-head">Q. それで本当に、2つの「不」は解消されるのですか？</summary>
       <div class="qa-body">
         <p>1回の研修で、構造的な問題がきれいに「解消」されるわけではありません。林業従事者の収入の問題も、都市のメンタル不調も、根は深いものです。そのことは、私たちも分かっています。</p>
@@ -920,14 +925,14 @@
         <p>タイトルの「解く」は、一発で消し去るという意味ではありません。絡まった糸を、ほぐしていくという意味です。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q7">
       <summary class="qa-head">Q. 医学的なデータはあるのですか？</summary>
       <div class="qa-body">
         <p>森林環境で過ごすことが、ストレスホルモン（コルチゾール）の低下、血圧や自律神経の安定、気分の改善といった短期の変化をもたらすことは、複数の研究を統合したメタ分析でも支持されています。森林浴の研究は日本発のものも多く、一定の蓄積があります。</p>
         <p>一方で、研究の多くは短期・小規模なもので、「休職を何%防げるか」といった長期の医学的証拠は、まだ確立していません。本プログラムは医療の代替ではなく、健康経営における予防・未病の取り組みと位置づけています。だからこそ参加前後の測定を組み込み、自らのデータでも検証していく設計にしています。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q8">
       <summary class="qa-head">Q. なぜ林業にこだわるのですか？ 農業や漁業ではだめなのですか？</summary>
       <div class="qa-body">
         <p>農業も漁業も、担い手不足は同じです。あえて林業を選ぶ理由は三つあります。</p>
@@ -936,7 +941,7 @@
         <p>三つ目は、国土の約3分の2が森林だということです。森を守ることは、日本の国土そのものを守ることでもあります。そして何より、能登の里山という舞台と、林業は切り離せません。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q9">
       <summary class="qa-head">Q. 現地の人からすれば、素人は作業の邪魔なのでは？</summary>
       <div class="qa-body">
         <p>率直に言えば、慣れない人が現場に入れば、最初は手間がかかります。それを「邪魔じゃない」と言い切るつもりはありません。</p>
@@ -944,7 +949,7 @@
         <p>また4泊5日を通して同じ現場に入るので、参加者は日を追うごとに手順を覚え、補助として実際に役立つ場面が増えていきます。最終的に受け入れるかどうかを決めるのは現場です。受け入れ側の意向を最優先に、人数も内容も調整する前提で設計しています。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q10">
       <summary class="qa-head">Q. 本当に儲かるのですか？ これで林業の利益率が上がるとは思えません</summary>
       <div class="qa-body">
         <p>ここは分けてお答えします。このプログラムは、木材の価格や林業経営の構造そのものを変える事業ではありません。そこまでの力はない、とはっきり申し上げます。</p>
@@ -952,7 +957,7 @@
         <p>1回あたり300万円の還元は、個人や小さな事業体が多い林業の現場では、決して小さくない金額です。利益率の劇的な改善を約束するものではありませんが、「木を売る以外でも稼げる」という実例を一つ作ることには意味があると考えています。</p>
       </div>
     </details>
-    <details class="qa-acc">
+    <details class="qa-acc" id="q11">
       <summary class="qa-head">Q. 参加者が事故で亡くなったら、責任は運営側が取るのですか？</summary>
       <div class="qa-body">
         <p>はい。安全管理の責任は運営側にあります。そこから逃げるつもりはありませんし、この問いにどう答えるかが、事業の信頼そのものだと思っています。</p>
