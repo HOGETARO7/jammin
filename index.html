@@ -286,6 +286,26 @@
   a:focus-visible, .spot-head:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .to-top { display: inline-block; margin-top: 10px; color: var(--green); font-weight: 700; text-decoration: none; font-size: 13px; }
   .to-top:hover { text-decoration: underline; }
+  .qa-acc {
+    background: var(--card, #fff); border: 1px solid rgba(46, 83, 57, 0.18);
+    border-radius: var(--radius); margin: 0 0 14px; overflow: hidden;
+  }
+  .qa-head {
+    display: block; list-style: none; cursor: pointer; position: relative;
+    padding: 18px 46px 18px 20px; font-weight: 700; line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .qa-head::-webkit-details-marker { display: none; }
+  .qa-head::after {
+    content: "+"; position: absolute; right: 18px; top: 50%;
+    transform: translateY(-50%); font-size: 20px; color: var(--green);
+  }
+  .qa-acc[open ] .qa-head::after { content: "−"; }
+  .qa-head:hover { background: rgba(46, 83, 57, 0.05); }
+  .qa-head:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+  .qa-body { padding: 2px 20px 18px; line-height: 1.9; }
+  .qa-body p { margin: 0 0 10px; }
+  .qa-body p:last-child { margin-bottom: 0; }
   @media print {
     header.site, .map2d-embed, .cta-btn { display: none !important; }
     body { background: #fff; }
@@ -306,6 +326,7 @@
       <a href="#merit">企業のメリット</a>
       <a href="#stage">舞台・能登</a>
       <a href="#price">料金</a>
+      <a href="#faq">よくある質問</a>
       <a class="cta" href="#contact">お問い合わせ（準備中）</a>
     </nav>
   </div>
@@ -738,6 +759,37 @@
       <li>企業版ふるさと納税や人材開発系の助成金と組み合わせ、実質負担を下げる設計も可能です（適用の可否は、各制度の最新情報と自治体の計画によります）。</li>
       <li>参加費の金額と収益配分の設計は、企画資料に基づきます。</li>
     </ul>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <div class="en">Q&amp;A</div>
+      <h2>よくある質問</h2>
+      <p class="sec-lead">導入を検討する企業の方から、よくいただく疑問にお答えします。</p>
+    </div>
+    <details class="qa-acc">
+      <summary class="qa-head">Q. 素人が林業の現場で手伝えることはあるのですか？ 伐採なんて無理では？</summary>
+      <div class="qa-body">
+        <p>おっしゃる通り、チェーンソーで立木を倒す「伐採」は、資格と経験が要るプロの仕事です。危ないので、参加者には行わせません。</p>
+        <p>ただし林業の仕事は伐採だけではありません。下草刈り、植林、間伐材の搬出の補助、林道の草刈り、薪割り、荒れた竹林の整備。資格はいらないけれど人手が要る作業が、現場には山ほどあります。石川県の林業従事者はこの20年で約半数、およそ480人まで減りました。プロが専門の作業に張り付くほど、こうした補助の作業に手が回らなくなっています。</p>
+        <p>参加者は「プロの代わり」ではありません。現地の従事者の指導の下で補助作業を担い、プロが専門作業に集中できる状態をつくる存在です。さらに参加費の60%が従事者へ還元されるので、プロの仕事そのものを支える原資にもなります。人手と対価、二つの面で現場を支える設計です。</p>
+      </div>
+    </details>
+    <details class="qa-acc">
+      <summary class="qa-head">Q. 疲れている社員に肉体労働をさせるのは、逆効果では？</summary>
+      <div class="qa-body">
+        <p>この研修は「働かせる」プログラムではありません。林業体験に加えて、里山の暮らしに身を置くこと、デジタルデトックス、そして測定と振り返りまでを一つの流れとして設計しています。森で体を動かす時間は、その一部です。</p>
+        <p>都会の疲れの正体は、体の疲れよりも、通知と締切に追われ続ける頭の疲れだと言われます。作業の負荷は指導者と相談しながら調整でき、無理をさせることはありません。</p>
+      </div>
+    </details>
+    <details class="qa-acc">
+      <summary class="qa-head">Q. 効果は本当にあるのですか？</summary>
+      <div class="qa-body">
+        <p>正直にお答えします。森林環境が短期のストレス回復に効くことは、複数の研究をまとめたメタ分析でも支持されています。一方で、長期的な効果まで科学的に確立しているわけではありません。</p>
+        <p>だからこそ本プログラムは、参加前後の測定と振り返りを組み込んでいます。「効いた気がする」で終わらせず、企業の健康経営の取り組みとして説明できる形を目指します。</p>
+      </div>
+    </details>
   </section>
 
   <!-- ================= CTA ================= -->
