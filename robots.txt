@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hogetaro7.github.io/jammin/sitemap.xml
