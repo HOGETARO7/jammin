@@ -320,6 +320,9 @@
   .qa-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
   .qa-index a { display: inline-block; padding: 6px 12px; border: 1px solid rgba(46,83,57,.35); border-radius: 999px; color: var(--green); background: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none; }
   .qa-index a:hover, .qa-index a:focus-visible { background: rgba(46,83,57,.08); }
+  .qa-tools { display: flex; gap: 8px; margin: 0 0 16px; }
+  .qa-tools button { padding: 6px 14px; border: 1px solid rgba(46,83,57,.35); border-radius: 999px; color: var(--green); background: transparent; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .qa-tools button:hover, .qa-tools button:focus-visible { background: rgba(46,83,57,.08); }
   @media print {
     header.site, .map2d-embed, .cta-btn { display: none !important; }
     body { background: #fff; }
@@ -852,6 +855,7 @@
       <h2>よくある質問</h2>
       <p class="sec-lead">導入を検討する企業の方から、よくいただく疑問にお答えします。</p>
     <nav aria-label="質問一覧"><ul class="qa-index"><li><a href="#q1">素人の手伝い</a></li><li><a href="#q2">肉体労働は逆効果？</a></li><li><a href="#q3">効果はある？</a></li><li><a href="#q4">なぜ能登？</a></li><li><a href="#q5">お金になる？</a></li><li><a href="#q6">本当に解消？</a></li><li><a href="#q7">医学的データ</a></li><li><a href="#q8">なぜ林業？</a></li><li><a href="#q9">現場の邪魔？</a></li><li><a href="#q10">本当に儲かる？</a></li><li><a href="#q11">事故時の責任</a></li><li><a href="#q12">期間の根拠</a></li><li><a href="#q13">価格の妥当性</a></li><li><a href="#q14">実績は？</a></li><li><a href="#q15">雨天・中止</a></li><li><a href="#q16">持病と参加</a></li><li><a href="#q17">効果の測り方</a></li></ul></nav>
+    <div class="qa-tools"><button type="button" id="qa-open-all">すべて開く</button><button type="button" id="qa-close-all">すべて閉じる</button></div>
     </div>
     <details class="qa-acc" id="q1">
       <summary class="qa-head">Q. 素人が林業の現場で手伝えることはあるのですか？ 伐採なんて無理では？</summary>
@@ -1010,17 +1014,26 @@
 <script src="spots.js"></script>
 <script>
 (function () {
-  // Open the target article when arriving via #spot-N (e.g. from the map page)
+  // Open the target when arriving via #spot-N (from the map page) or #qN (from the Q&A index)
   function openFromHash() {
     if (!location.hash) return;
-    var el = document.querySelector(location.hash);
-    if (el) {
-      var d = el.querySelector('details');
-      if (d) d.open = true;
-    }
+    var el;
+    try { el = document.querySelector(location.hash); } catch (e) { return; }
+    if (!el) return;
+    if (el.tagName === 'DETAILS') { el.open = true; return; }
+    var d = el.querySelector('details');
+    if (d) d.open = true;
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
+
+  var qaOpenAll = document.getElementById('qa-open-all');
+  var qaCloseAll = document.getElementById('qa-close-all');
+  function setAllQa(open) {
+    document.querySelectorAll('#faq details.qa-acc').forEach(function (d) { d.open = open; });
+  }
+  if (qaOpenAll) qaOpenAll.addEventListener('click', function () { setAllQa(true); });
+  if (qaCloseAll) qaCloseAll.addEventListener('click', function () { setAllQa(false); });
 
   if (!window.L || !window.SPOTS) return;
   var map = L.map('embed-map', { scrollWheelZoom: false });
