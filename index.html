@@ -278,9 +278,24 @@
   }
   footer.site { text-align: center; color: #9aa294; font-size: 12.5px; margin: 56px 0 44px; line-height: 2; }
   footer.site .fname { font-family: "Hiragino Mincho ProN", serif; font-size: 15px; color: var(--green); letter-spacing: .08em; }
+
+  /* ---------- a11y / print (16:28) ---------- */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip-link { position: absolute; left: 12px; top: -48px; z-index: 1000; background: var(--green); color: #fff; padding: 8px 16px; border-radius: 0 0 10px 10px; font-size: 13px; font-weight: 700; text-decoration: none; transition: top .15s; }
+  .skip-link:focus { top: 0; }
+  a:focus-visible, .spot-head:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .to-top { display: inline-block; margin-top: 10px; color: var(--green); font-weight: 700; text-decoration: none; font-size: 13px; }
+  .to-top:hover { text-decoration: underline; }
+  @media print {
+    header.site, .map2d-embed, .cta-btn { display: none !important; }
+    body { background: #fff; }
+    section.block { margin-top: 32px; }
+    .spot, .merit, .issue, .prog, .price-card { break-inside: avoid; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#issue">本文へスキップ</a>
 
 <header class="site">
   <div class="bar">
@@ -710,11 +725,12 @@
     </div>
     <div class="price-card">
       <table>
-        <tr><th>研修期間</th><td><strong>4泊5日</strong></td></tr>
-        <tr><th>定員</th><td><strong>1回 10名</strong></td></tr>
-        <tr><th>参加費</th><td><strong>1名 500,000円</strong></td></tr>
-        <tr><th>収益の配分</th><td>収益の<strong>60%</strong>を、指導にあたる林業従事者へ還元します</td></tr>
-        <tr><th>舞台</th><td>石川県・能登半島の里山（世界農業遺産「能登の里山里海」の地）</td></tr>
+        <caption class="sr-only">能登里山研修の料金表</caption>
+        <tr><th scope="row">研修期間</th><td><strong>4泊5日</strong></td></tr>
+        <tr><th scope="row">定員</th><td><strong>1回 10名</strong></td></tr>
+        <tr><th scope="row">参加費</th><td><strong>1名 500,000円</strong></td></tr>
+        <tr><th scope="row">収益の配分</th><td>収益の<strong>60%</strong>を、指導にあたる林業従事者へ還元します</td></tr>
+        <tr><th scope="row">舞台</th><td>石川県・能登半島の里山（世界農業遺産「能登の里山里海」の地）</td></tr>
       </table>
     </div>
     <ul class="price-notes">
@@ -736,6 +752,7 @@
     <p>2つの「不」を解く、里山の林業体験プログラム。</p>
     <p>本ページの能登の林業・里山に関する記述は、石川県・農林水産省・金沢大学などの公的資料に基づき、各項目に出典を記しています。プログラムの内容と金額は企画資料（2026年11月）に基づくものです。イラストはオリジナル作品で、実際の場所の写真ではありません。</p>
     <p>復興の途上にある能登の人々への敬意を込めて。</p>
+    <p><a class="to-top" href="#issue">↑ ページ上部へ戻る</a></p>
   </footer>
 
 </div>
