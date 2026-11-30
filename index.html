@@ -3,242 +3,471 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>能登の林業ガイド ― アテの森、原木しいたけと能登の里山（石川県）</title>
+<title>能登里山研修 ― 2つの「不」を解く、都心で働く人のための里山プログラム</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<meta name="description" content="能登半島の林業を案内するファンメイドのガイド。アテ（能登ヒバ）の択伐林業、原木しいたけ「能登てまり」、世界農業遺産の里山里海、森を守る人々と、2024年の地震からの復旧まで。事実はすべて公的出典で確認しています。">
+<meta name="description" content="能登里山研修は、都心で働く人のメンタル不調と、林業従事者の低収入という2つの「不」を、里山での林業体験研修で同時に解く企業向けプログラムです。4泊5日・1回10名・1人50万円、収益の60%を林業従事者へ還元します。">
 <style>
   :root {
-    --bg: #f3f8ea;
-    --ink: #243322;
-    --muted: #5c6b57;
+    --bg: #f7f5ef;
+    --ink: #26302a;
+    --muted: #5f6d63;
+    --green: #2e5339;
+    --green2: #43684c;
+    --green-soft: #edf2ea;
+    --gold: #a9832f;
     --card: #ffffff;
-    --card-border: #d3e6bd;
-    --accent: #e8641e;
-    --accent2: #2f7d46;
-    --sun: #ffb703;
-    --radius: 18px;
+    --line: #e1ded0;
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
       "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
     color: var(--ink);
-    background:
-      radial-gradient(700px 420px at 88% -5%, rgba(255, 183, 3, 0.20), transparent 60%),
-      radial-gradient(760px 520px at -12% 26%, rgba(47, 125, 70, 0.13), transparent 60%),
-      radial-gradient(900px 640px at 50% 112%, rgba(232, 100, 30, 0.10), transparent 60%),
-      var(--bg);
+    background: var(--bg);
     min-height: 100vh;
-    line-height: 1.8;
+    line-height: 1.85;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1, h2, h3, .serif {
+    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+      "YuMincho", "Noto Serif JP", serif;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(247, 245, 239, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .bar {
+    max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; gap: 22px;
+  }
+  .logo { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: 20px; color: var(--green); letter-spacing: .08em; white-space: nowrap; }
+  .logo small { display: block; font-family: "Hiragino Sans", sans-serif; font-size: 10px; letter-spacing: .22em; color: var(--muted); font-weight: 600; }
+  nav.main { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+  nav.main a { color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  nav.main a:hover { color: var(--green); }
+  nav.main a.cta {
+    border: 1.5px solid var(--green); color: var(--green); border-radius: 999px;
+    padding: 5px 16px; font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    nav.main a:not(.cta) { display: none; }
+    header.site .bar { padding: 10px 14px; gap: 12px; }
+    .logo { font-size: 17px; }
+    nav.main a.cta { padding: 4px 11px; font-size: 12px; }
+  }
 
   /* ---------- hero ---------- */
-  .hero { text-align: center; padding: 36px 0 10px; animation: rise .8s ease both; }
-  .hero .kicker {
-    display: inline-block; font-size: 13px; letter-spacing: .34em; color: #1e5c33;
-    border: 2px solid rgba(47, 125, 70, 0.55); border-radius: 999px; padding: 4px 18px 4px 22px;
-    background: rgba(47, 125, 70, 0.08); font-weight: 800;
+  .hero { padding: 52px 0 8px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .kicker {
+    display: inline-block; font-size: 12px; letter-spacing: .26em; color: var(--green);
+    border: 1px solid rgba(46, 83, 57, 0.5); border-radius: 999px; padding: 3px 14px 3px 17px;
+    font-weight: 700; background: #fff;
   }
-  h1 {
-    font-size: clamp(32px, 7.6vw, 54px); font-weight: 900; letter-spacing: .03em; line-height: 1.3;
-    margin-top: 22px;
+  h1 { font-size: clamp(30px, 5.6vw, 46px); font-weight: 700; line-height: 1.45; letter-spacing: .02em; margin-top: 20px; }
+  h1 .fu { color: var(--green); }
+  .hero .lead { color: var(--muted); font-size: 15.5px; margin-top: 18px; max-width: 560px; }
+  .hero .lead strong { color: var(--ink); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 16px 8px; min-width: 108px;
   }
-  h1 .grad {
-    background: linear-gradient(90deg, var(--accent2), #7ab648 55%, var(--accent));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .stat .num { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 21px; font-weight: 700; color: var(--green); line-height: 1.3; }
+  .stat .num small { font-size: 13px; }
+  .stat .lbl { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+  .hero-img { border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(46, 83, 57, 0.18); }
+  .hero-img img { display: block; width: 100%; height: 100%; max-height: 420px; object-fit: cover; }
+  .hero-img figcaption { font-size: 11.5px; color: var(--muted); padding: 8px 4px 0; background: var(--bg); box-shadow: none; }
+
+  /* ---------- sections ---------- */
+  section.block { margin-top: 72px; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .en { font-size: 11.5px; letter-spacing: .3em; color: var(--gold); font-weight: 700; }
+  section.block h2 { font-size: clamp(23px, 4.4vw, 30px); font-weight: 700; letter-spacing: .03em; margin-top: 6px; }
+  .sec-lead { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 760px; }
+
+  /* ---------- issue cards ---------- */
+  .issue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .issue-grid { grid-template-columns: 1fr; } }
+  .issue {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 26px 20px;
   }
-  .tagline { font-size: clamp(16px, 4vw, 20px); font-weight: 800; margin-top: 12px; letter-spacing: .03em; }
-  .hero p.lead { color: var(--muted); font-size: 15.5px; max-width: 660px; margin: 14px auto 0; }
+  .issue .fu-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    font-family: "Hiragino Mincho ProN", serif; font-size: 22px; font-weight: 700;
+  }
+  .issue h3 { font-size: 19px; margin: 14px 0 10px; }
+  .issue ul { list-style: none; }
+  .issue li { font-size: 14.5px; color: var(--muted); padding: 7px 0 7px 18px; position: relative; border-top: 1px dashed var(--line); }
+  .issue li:first-child { border-top: none; }
+  .issue li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .issue li strong { color: var(--ink); }
+  .bridge {
+    margin-top: 20px; background: var(--green); color: #eef3ec; border-radius: var(--radius);
+    padding: 26px 28px; font-size: 15.5px; line-height: 2;
+  }
+  .bridge strong { color: #fff; }
+
+  /* ---------- program ---------- */
+  .prog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .prog-grid { grid-template-columns: 1fr; } }
+  .prog { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px 18px; }
+  .prog h3 { font-size: 17.5px; margin-bottom: 8px; color: var(--green); }
+  .prog p { font-size: 14.5px; color: var(--muted); }
+  .flow-box { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+  .flow-box h3 { font-size: 18px; color: var(--green); margin-bottom: 14px; }
+  .flow-bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 13px; font-weight: 700; }
+  .flow-bar .to-forest { background: var(--green); color: #fff; flex: 0 0 60%; display: flex; align-items: center; justify-content: center; }
+  .flow-bar .to-ops { background: #d9d4c3; color: var(--ink); flex: 1; display: flex; align-items: center; justify-content: center; }
+  .flow-box p { font-size: 14.5px; color: var(--muted); margin-top: 14px; }
+
+  /* ---------- merit ---------- */
+  .merit-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .merit-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .merit-grid { grid-template-columns: 1fr; } }
+  .merit { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 14px; }
+  .merit .no { font-size: 12px; letter-spacing: .2em; color: var(--gold); font-weight: 700; }
+  .merit h3 { font-size: 16.5px; margin: 6px 0 10px; color: var(--green); line-height: 1.5; }
+  .merit ul { list-style: none; }
+  .merit li { font-size: 13.5px; color: var(--muted); padding: 6px 0 6px 15px; position: relative; border-top: 1px dashed var(--line); line-height: 1.7; }
+  .merit li:first-child { border-top: none; }
+  .merit li::before { content: ""; position: absolute; left: 1px; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: var(--green2); }
+  .merit li strong { color: var(--ink); }
+  .note-box {
+    margin-top: 20px; background: var(--green-soft); border-left: 3px solid var(--green);
+    border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 26px;
+  }
+  .note-box h3 { font-size: 16.5px; color: var(--green); margin-bottom: 8px; }
+  .note-box p { font-size: 14px; color: var(--muted); }
+
+  /* ---------- stage / spots ---------- */
+  .stage-sub { font-size: 17px; font-weight: 700; color: var(--green); margin: 34px 0 14px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .04em; }
+  .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .spots { grid-template-columns: 1fr; } }
+  .spot {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 6px 16px rgba(46, 83, 57, 0.07);
+    scroll-margin-top: 84px;
+  }
+  .spot-acc { display: block; }
+  .spot-head {
+    display: block; list-style: none; cursor: pointer; position: relative;
+    padding: 18px 46px 18px 20px; border-radius: var(--radius);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .spot-head::-webkit-details-marker { display: none; }
+  .spot-head::marker { content: none; }
+  .spot-head::after {
+    content: "＋"; position: absolute; right: 14px; top: 16px;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; line-height: 1; color: var(--green);
+    border: 1.5px solid var(--green);
+  }
+  .spot-acc[open ] .spot-head::after { content: "−"; }
+  .spot-head:hover { background: rgba(46, 83, 57, 0.05); }
+  .spot-head:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+  .spot-head:has(.thumb) { padding-right: 104px; min-height: 140px; }
+  .spot-head .thumb {
+    position: absolute; right: 14px; top: 50px;
+    width: 78px; height: 78px;
+    border-radius: 10px; border: 1px solid var(--line);
+  }
+  .spot-head img.thumb { object-fit: cover; }
+  .spot-head .teaser { margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.65; color: var(--green2); }
+  .spot-body .body-img { display: block; width: 100%; height: 210px; border-radius: 10px; margin: 2px 0 12px; border: 1px solid var(--line); }
+  .spot-body img.body-img { object-fit: cover; }
+  .spot-body { padding: 0 20px 20px; }
+  .spot .ward {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    color: var(--green); border: 1px solid rgba(46, 83, 57, 0.45);
+    border-radius: 999px; padding: 0 10px; margin-bottom: 8px;
+  }
+  .spot h3 { font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+  .spot p { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.8; }
+  .spot p.src-line { font-size: 12px; color: #9aa294; margin-top: 10px; }
 
   /* ---------- embedded 2D map ---------- */
   .map2d-embed {
-    margin: 30px auto 0; text-align: left; color: #243322;
-    background: #f3f8ea; border: 3px solid #e6f2d4; border-radius: var(--radius);
-    box-shadow: 0 10px 24px rgba(90, 140, 60, 0.28); overflow: hidden;
+    margin: 6px auto 0; text-align: left;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(46, 83, 57, 0.10); overflow: hidden;
   }
   .map2d-embed .me-head {
     display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap;
-    padding: 14px 18px 12px;
-    background: linear-gradient(120deg, #a8d97c, #5da24e 55%, #2f7d46);
+    padding: 14px 18px 12px; border-bottom: 1px solid var(--line);
   }
-  .map2d-embed .me-title { font-size: clamp(19px, 4.6vw, 24px); font-weight: 900; color: #12351d; }
-  .map2d-embed .me-note { font-size: 13px; font-weight: 600; color: #2c5233; }
-  .map2d-embed .me-open {
-    margin-left: auto; font-size: 13.5px; font-weight: 900; color: #14532a;
-    text-decoration: none; white-space: nowrap;
-  }
+  .map2d-embed .me-title { font-size: clamp(17px, 4.4vw, 21px); font-weight: 700; color: var(--green); font-family: "Hiragino Mincho ProN", serif; }
+  .map2d-embed .me-note { font-size: 12.5px; color: var(--muted); }
+  .map2d-embed .me-open { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; white-space: nowrap; }
   .map2d-embed .me-legend {
     display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px;
-    background: #fff; border-bottom: 2px solid #dcecc8; scrollbar-width: none;
+    background: #fff; border-bottom: 1px solid var(--line); scrollbar-width: none;
   }
   .map2d-embed .me-legend::-webkit-scrollbar { display: none; }
   .map2d-embed .chip {
     flex: none; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12.5px; font-weight: 800; color: #243322;
-    background: #f3f8ea; border: 2px solid #dcecc8; border-radius: 999px; padding: 3px 11px 3px 8px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px 3px 8px;
   }
   .map2d-embed .chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
-  #embed-map { width: 100%; height: 70vh; min-height: 420px; background: #eaf4fb; }
-  .map2d-embed .me-foot { font-size: 11.5px; color: #8a7a5f; padding: 7px 14px; background: #fff; line-height: 1.6; }
+  #embed-map { width: 100%; height: 62vh; min-height: 380px; background: #eaf1ea; }
+  .map2d-embed .me-foot { font-size: 11.5px; color: #9aa294; padding: 7px 14px; background: #fff; line-height: 1.6; }
   .pin {
     width: 30px; height: 30px; border-radius: 50% 50% 50% 4px;
     transform: rotate(-45deg);
     border: 3px solid #fff;
     box-shadow: 0 3px 8px rgba(30, 40, 60, .35);
   }
-  .leaflet-popup-content-wrapper { border-radius: 16px; }
-  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #243322; }
-  .pop-ward {
-    display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
-    color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px;
-  }
-  .pop-name { font-size: 17px; font-weight: 900; color: #243322; line-height: 1.35; }
-  .pop-desc { font-size: 13.5px; color: #4a5568; margin-top: 5px; }
+  .leaflet-popup-content-wrapper { border-radius: 14px; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: var(--ink); }
+  .pop-ward { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px; }
+  .pop-name { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .pop-desc { font-size: 13px; color: var(--muted); margin-top: 5px; }
   .pop-link {
     display: inline-block; margin-top: 9px; text-decoration: none;
-    background: #2f7d46; color: #fff; font-weight: 900; font-size: 13.5px;
-    border-radius: 999px; padding: 7px 14px;
+    background: var(--green); color: #fff; font-weight: 700; font-size: 13px;
+    border-radius: 999px; padding: 6px 14px;
   }
-  .pop-note { font-size: 11.5px; color: #8a93a5; margin-top: 7px; }
+  .pop-note { font-size: 11.5px; color: #9aa294; margin-top: 7px; }
 
-  nav.toc {
-    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px;
-  }
-  nav.toc a {
-    color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 800;
-    border: 2px solid var(--card-border); border-radius: 999px; padding: 6px 18px;
-    background: #fff; transition: background .2s ease, transform .2s ease;
-  }
-  nav.toc a:hover { background: #e9f4da; transform: translateY(-2px); }
+  /* ---------- price ---------- */
+  .price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .price-card table { width: 100%; border-collapse: collapse; }
+  .price-card th, .price-card td { padding: 16px 22px; font-size: 15px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+  .price-card tr:first-child th, .price-card tr:first-child td { border-top: none; }
+  .price-card th { width: 30%; color: var(--green); font-weight: 700; background: var(--green-soft); white-space: nowrap; }
+  .price-card td strong { font-size: 18px; }
+  .price-notes { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+  .price-notes li { margin-left: 20px; margin-top: 4px; }
 
-  /* ---------- sections ---------- */
-  section.block { margin-top: 54px; animation: rise .8s ease both; }
-  section.block h2 {
-    font-size: clamp(21px, 5vw, 26px); font-weight: 900; letter-spacing: .05em;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  /* ---------- CTA / footer ---------- */
+  .cta-band {
+    margin-top: 76px; background: var(--green); border-radius: 18px;
+    padding: 44px 30px; text-align: center; color: #eef3ec;
   }
-  section.block h2::after {
-    content: ""; flex: 1; height: 2px;
-    background: linear-gradient(90deg, rgba(47, 125, 70, 0.55), transparent);
+  .cta-band h2 { font-size: clamp(22px, 4.6vw, 30px); color: #fff; }
+  .cta-band p { font-size: 14.5px; margin-top: 12px; color: #cfddd0; }
+  .cta-btn {
+    display: inline-block; margin-top: 22px; background: #fff; color: var(--green);
+    font-weight: 700; font-size: 15px; border-radius: 999px; padding: 12px 34px;
+    text-decoration: none; opacity: .75;
   }
-  section.block .sec-lead { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-
-  footer a { color: var(--accent2); }
-
-  /* ---------- spots ---------- */
-  .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .spot {
-    background: var(--card); border: 2px solid var(--card-border); border-radius: var(--radius);
-    padding: 0;
-    box-shadow: 0 10px 22px rgba(90, 140, 60, 0.14);
-    transition: transform .25s ease, box-shadow .25s ease;
-    scroll-margin-top: 16px;
-  }
-  .spot:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(90, 140, 60, 0.22); }
-
-  /* ---------- accordion ---------- */
-  .spot-acc { display: block; }
-  .spot-head {
-    display: block; list-style: none; cursor: pointer; position: relative;
-    padding: 20px 52px 20px 22px; border-radius: var(--radius);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .spot-head::-webkit-details-marker { display: none; }
-  .spot-head::marker { content: none; }
-  .spot-head::after {
-    content: "＋"; position: absolute; right: 16px; top: 18px;
-    width: 30px; height: 30px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 17px; font-weight: 900; line-height: 1; color: #40260d;
-    background: linear-gradient(135deg, #ffd166, #ff9f45);
-    box-shadow: 0 4px 10px rgba(255, 140, 50, 0.35);
-  }
-  .spot-acc[open ] .spot-head::after { content: "−"; }
-  .spot-head:hover { background: rgba(122, 182, 72, 0.08); }
-  .spot-head:focus-visible { outline: 2px solid var(--accent2); outline-offset: -2px; }
-  .spot-head:has(.thumb) { padding-right: 112px; min-height: 152px; }
-  .spot-head .thumb {
-    position: absolute; right: 16px; top: 56px;
-    width: 84px; height: 84px;
-    border-radius: 12px; border: 2px solid var(--card-border);
-    box-shadow: 0 6px 16px rgba(60, 90, 30, 0.25);
-  }
-  .spot-head img.thumb { object-fit: cover; }
-  .spot-head .teaser {
-    margin-top: 7px; font-size: 13.5px; font-weight: 700; line-height: 1.6;
-    color: #cf5a17;
-  }
-  .spot-body .body-img {
-    display: block; width: 100%; height: 220px;
-    border-radius: 14px; margin: 2px 0 14px;
-    border: 2px solid var(--card-border);
-  }
-  .spot-body img.body-img { object-fit: cover; }
-  .spot-body { padding: 0 22px 22px; }
-  .spot-body p:first-child { margin-top: 0; }
-  .spot .ward {
-    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em;
-    color: #1e5c33; border: 2px solid rgba(47, 125, 70, 0.45);
-    background: rgba(47, 125, 70, 0.08); border-radius: 999px; padding: 1px 12px; margin-bottom: 10px;
-  }
-  .spot h3 { font-size: 17.5px; font-weight: 900; line-height: 1.45; }
-  .spot p { color: var(--muted); font-size: 14.5px; margin-top: 6px; line-height: 1.75; }
-  .spot p.src-line { font-size: 12.5px; color: #98a0ae; margin-top: 10px; }
-
-  footer {
-    text-align: center; color: #98a0ae; font-size: 12.5px; margin-top: 60px;
-    letter-spacing: .03em; line-height: 2;
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
-  @media (max-width: 640px) {
-    .spots { grid-template-columns: 1fr; }
-    .wrap { padding: 28px 16px 52px; }
-  }
+  footer.site { text-align: center; color: #9aa294; font-size: 12.5px; margin: 56px 0 44px; line-height: 2; }
+  footer.site .fname { font-family: "Hiragino Mincho ProN", serif; font-size: 15px; color: var(--green); letter-spacing: .08em; }
 </style>
 </head>
 <body>
+
+<header class="site">
+  <div class="bar">
+    <div class="logo">能登里山研修<small>SATOYAMA TRAINING IN NOTO</small></div>
+    <nav class="main">
+      <a href="#issue">2つの「不」</a>
+      <a href="#program">プログラム</a>
+      <a href="#merit">企業のメリット</a>
+      <a href="#stage">舞台・能登</a>
+      <a href="#price">料金</a>
+      <a class="cta" href="#contact">お問い合わせ（準備中）</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <header class="hero">
-    <span class="kicker">能登の林業ガイド</span>
-    <h1><span class="grad">能登の森</span>の奥へ</h1>
-    <p class="tagline">アテの里、きのこの山、そして世界が守ると決めた里山の風景。</p>
-    <p class="lead">石川県・能登半島の森を案内するファンメイドのガイドです。アテ（能登ヒバ）の林業、原木しいたけ、そして世界農業遺産に認定された里山里海を紹介します。事実はすべて公的出典で確認し、各記事に出典を記しました。能登での里山研修をきっかけに生まれたページです。</p>
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">企業向け研修プログラム｜石川県・能登</span>
+        <h1>2つの<span class="fu">「不」</span>を解く、<br>能登里山研修</h1>
+        <p class="lead">通知と会議に追われ、<strong>疲れが取れないまま働き続ける都市の人</strong>。そして、森を守る仕事が<strong>収入につながりにくい林業の担い手</strong>。能登里山研修は、この2つの「不」を、里山での4泊5日の林業体験で同時に向き合うプログラムです。働く人は森で立て直し、森は人の手で守られ続ける。その循環をつくります。</p>
+        <div class="stats">
+          <div class="stat"><div class="num">4泊5日</div><div class="lbl">研修期間</div></div>
+          <div class="stat"><div class="num">10<small>名</small></div><div class="lbl">1回の定員</div></div>
+          <div class="stat"><div class="num">50<small>万円／人</small></div><div class="lbl">参加費</div></div>
+          <div class="stat"><div class="num">60<small>%</small></div><div class="lbl">収益を林業従事者へ還元</div></div>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <img src="assets/img/ate-forest.webp" alt="雪の里山に立つアテ（能登ヒバ）の森のイラスト">
+        <figcaption>研修の舞台、能登の里山。アテ（能登ヒバ）の森です（イラスト）。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= issue ================= -->
+  <section class="block" id="issue">
+    <div class="sec-head">
+      <div class="en">TWO PROBLEMS, ONE FOREST</div>
+      <h2>離れた場所にある、2つの「不」</h2>
+      <p class="sec-lead">ひとつは都心のオフィスに、もうひとつは能登の山にあります。一見無関係なこの2つの困りごとは、実はつなげることで解けます。</p>
+    </div>
+    <div class="issue-grid">
+      <div class="issue">
+        <span class="fu-badge">不</span>
+        <h3>都市の「不」― 疲れが、取れない</h3>
+        <ul>
+          <li>メンタル不調で休職者が出ると、損失は<strong>1人あたり約422万円</strong>（試算）。予防は「コスト」ではなく投資です</li>
+          <li>20代では、不調を経験すると<strong>約4割が退職</strong>に至るというデータもあります（資料より）</li>
+          <li>通知は常時接続、会議と調整に追われ、「作った・成し遂げた」という実感が薄れていく</li>
+          <li>睡眠不足と運動不足が常態化し、休んでも疲れが抜けないまま月曜日が来る</li>
+        </ul>
+      </div>
+      <div class="issue">
+        <span class="fu-badge">不</span>
+        <h3>森の「不」― 担い手が、足りない</h3>
+        <ul>
+          <li>林業従事者の収入は低く、森を守る仕事が次の世代につながりにくい</li>
+          <li>石川県の林業従事者は<strong>20年で半減し、約480人</strong>に（出典：石川県）</li>
+          <li>手入れの担い手を失った森は荒れ、水を蓄える力も、災害に耐える力も弱まっていく</li>
+          <li>2024年の能登半島地震では<strong>山腹崩壊が340箇所</strong>。復旧も担い手不足の中で続いています（出典：石川県）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bridge">
+      <strong>ふたつの「不」は、つなげれば解けます。</strong>都市の企業が研修の場として里山を訪れ、その対価が林業従事者の収入になる。働く人は森で立て直し、森は人の手で守られ続ける。能登里山研修は、その循環を事業として回すためのプログラムです。
+    </div>
+  </section>
+
+  <!-- ================= program ================= -->
+  <section class="block" id="program">
+    <div class="sec-head">
+      <div class="en">THE PROGRAM</div>
+      <h2>プログラム ― 森で働く、4泊5日</h2>
+      <p class="sec-lead">舞台は、世界農業遺産にも認定された能登の里山。林業従事者の指導のもと、森を育てる仕事そのものを体験します。観光でも、慰安旅行でもありません。「働く」ことで回復する、ちょっと変わった研修です。</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog">
+        <h3>林業体験</h3>
+        <p>間伐や植樹など、森の手入れの現場に入ります。自分の手で木を倒し、苗を植える。「作った・成し遂げた」という実感が、手と体に残ります。</p>
+      </div>
+      <div class="prog">
+        <h3>里山の暮らし</h3>
+        <p>4泊5日、里山の時間の流れの中で寝食を共にします。早く寝て、よく食べ、体を動かす。睡眠・食事・運動が自然に整う5日間です。</p>
+      </div>
+      <div class="prog">
+        <h3>デジタルデトックス</h3>
+        <p>スマホを置く時間を設けます。通知の波から離れると、頭の中の「開きっぱなしのタブ」が少しずつ閉じていきます。</p>
+      </div>
+      <div class="prog">
+        <h3>測定と振り返り</h3>
+        <p>参加の前後でストレスチェック等を行い、体調と気分の変化を見える化します。産業医・保健師との事後面談にもつなげられる設計です。</p>
+      </div>
+    </div>
+    <div class="flow-box">
+      <h3>参加費が、森の担い手の収入になる仕組み</h3>
+      <div class="flow-bar">
+        <div class="to-forest">収益の60% ― 林業従事者へ還元</div>
+        <div class="to-ops">40% ― 運営費</div>
+      </div>
+      <p>研修の収益の<strong>60%を、指導にあたる林業従事者への対価として還元</strong>する設計です。だからこの研修は、参加する企業が増えるほど、森の担い手の収入が増え、里山の手入れが進みます。「社会貢献」を別枠で用意するのではなく、研修そのものが地域への投資になる仕組みにしました。</p>
+    </div>
+  </section>
+
+  <!-- ================= merit ================= -->
+  <section class="block" id="merit">
+    <div class="sec-head">
+      <div class="en">WHY COMPANIES CHOOSE THE FOREST</div>
+      <h2>企業側のメリット</h2>
+      <p class="sec-lead">「森で研修」と聞くと、福利厚生の色が濃く見えるかもしれません。けれどこのプログラムは、人事・経営の課題に数字と仕組みで応える設計になっています。</p>
+    </div>
+    <div class="merit-grid">
+      <div class="merit">
+        <div class="no">MERIT 01</div>
+        <h3>健康経営・メンタル予防</h3>
+        <ul>
+          <li>休職1人の損失は<strong>約422万円</strong>。研修は1人50万円で、費用対効果を数字で語れます</li>
+          <li>不調が出る前の<strong>「全員施策」</strong>なので、誰を行かせるかの選別問題が起きません</li>
+          <li>ストレスチェック後の職場環境改善策として、人事の既存の流れに組み込めます</li>
+          <li>健康経営優良法人の調査で<strong>「一次予防の施策」として書ける取り組み</strong>が1つ増えます</li>
+        </ul>
+      </div>
+      <div class="merit">
+        <div class="no">MERIT 02</div>
+        <h3>採用・定着・人材育成</h3>
+        <ul>
+          <li>中途採用の紹介手数料は年収の約3割。<strong>離職を1人防ぐ効果</strong>は小さくありません</li>
+          <li>部署を越えた同期のつながりが短期間で生まれ、中途入社者の孤立による早期離職を防ぎます</li>
+          <li>普段の業務評価では見えないリーダーシップやフォロワーシップが可視化され、育成の材料になります</li>
+          <li><strong>「越境学習」</strong>として位置づけられ、エンゲージメント改善をKPIに置けます</li>
+        </ul>
+      </div>
+      <div class="merit">
+        <div class="no">MERIT 03</div>
+        <h3>組織・マネジメント</h3>
+        <ul>
+          <li>肩書もスマホも外れる環境は、管理職の<strong>「頼る・任せる」訓練</strong>になり、心理的安全性につながります</li>
+          <li>4泊5日の不在が、<strong>業務の属人化</strong>と「任せられる組織か」を洗い出します</li>
+          <li>里山の共通体験が帰社後の1on1の共通言語になり、面談が業務報告で終わらなくなります</li>
+        </ul>
+      </div>
+      <div class="merit">
+        <div class="no">MERIT 04</div>
+        <h3>ESG・人的資本開示</h3>
+        <ul>
+          <li>統合報告書・人的資本開示に、<strong>写真と参加者の声のある具体事例</strong>として載せられます</li>
+          <li>里山保全の現場を持つことが、TNFDなど自然資本の開示の説明材料になります</li>
+          <li>復興支援を寄付で終わらせず、<strong>研修事業として継続する姿勢</strong>を示せます</li>
+        </ul>
+      </div>
+      <div class="merit">
+        <div class="no">MERIT 05</div>
+        <h3>稟議・財務の設計</h3>
+        <ul>
+          <li><strong>企業版ふるさと納税</strong>と組み合わせれば、実質負担を大きく下げられる設計余地があります</li>
+          <li>人材開発系の助成金の対象にできる余地があり、総務・経理の稟議を通しやすくなります</li>
+          <li>参加前後の指標を毎年蓄積すれば、健康経営・人材育成の<strong>PDCAを回す自社データ</strong>が残ります</li>
+        </ul>
+      </div>
+      <div class="merit">
+        <div class="no">MERIT 06</div>
+        <h3>レジリエンス・危機対応</h3>
+        <ul>
+          <li>電波・電源が限られる環境で「最低限で回す」判断を訓練でき、<strong>災害時の初動対応力</strong>につながります</li>
+          <li>林業の<strong>「止める声かけ」</strong>を、自社の安全管理・ヒヤリハット文化へ転用できます</li>
+          <li>震災復興の現場で学ぶことが、有事の際の自社の情報発信や地域対応を考える機会になります</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">
+      <h3>森とストレス回復について、分かっていること</h3>
+      <p>森林環境が唾液コルチゾールを下げることはメタ分析でも示されており、血圧・心拍の低下やNK細胞活性の上昇も報告されています。一方で、「休職が減る」「離職が減る」といった長期の効果を直接示した研究は、まだ限られています。だから私たちは効果を誇張せず、<strong>参加前後の測定で検証しながら提供する</strong>設計にしています。弱さを認めて、測定で返す。それが一番誠実な進め方だと考えています。</p>
+    </div>
+  </section>
+
+  <!-- ================= stage ================= -->
+  <section class="block" id="stage">
+    <div class="sec-head">
+      <div class="en">THE STAGE: NOTO</div>
+      <h2>舞台は、能登の里山</h2>
+      <p class="sec-lead">研修の舞台となる能登半島は、森と田と海がひとつの仕組みとして続く里山里海の地。2011年には国連食糧農業機関（FAO）から世界農業遺産に認定されました。ここでは、森を支える木々と人々、そして2024年の地震からの復旧の歩みを紹介します。</p>
+    </div>
 
     <div class="map2d-embed" id="map2d">
       <div class="me-head">
-        <span class="me-title">🗺️ 能登の林業 2Dマップ</span>
-        <span class="me-note">記事の舞台をピンで探せます。ピンをタップすると記事へ移動します。</span>
+        <span class="me-title">舞台マップ</span>
+        <span class="me-note">紹介スポットの舞台をピンで示しています。ピンをタップすると各紹介へ移動します。</span>
         <a class="me-open" href="map2d.html">大きな地図を開く →</a>
       </div>
       <div class="me-legend" id="embed-legend"></div>
-      <div id="embed-map" aria-label="能登半島の林業スポットの地図"></div>
+      <div id="embed-map" aria-label="能登半島のスポットの地図"></div>
       <p class="me-foot">地図データ © OpenStreetMap contributors ／ ピンは公表された情報（市町の代表点）で位置を確認できた場所だけに置いています。</p>
     </div>
 
-    <nav class="toc">
-      <a href="#map2d">2Dマップ</a>
-      <a href="#trees">木々</a>
-      <a href="#harvest">恵み</a>
-      <a href="#satoyama">里山</a>
-      <a href="#people">人と復旧</a>
-    </nav>
-  </header>
-
-  <section class="block" id="trees">
-    <h2>木々</h2>
-    <p class="sec-lead">能登には、日本のほかの地域ではほとんど見られない木が育ち、その育て方もまた独特です。</p>
-
+    <h3 class="stage-sub">森の木々 ― アテの里</h3>
     <div class="spots">
       <article class="spot" id="spot-1">
         <details class="spot-acc">
@@ -249,7 +478,7 @@
             <img class="thumb" src="assets/img/ate-forest.webp" alt="雪の丘に立つアテ（ヒバ）の森のイラスト">
           </summary>
           <div class="spot-body">
-            <img class="body-img" src="assets/img/ate-forest.webp" alt="Illustration of an ate (hiba) forest on snowy hills">
+            <img class="body-img" src="assets/img/ate-forest.webp" alt="雪の丘に立つアテ（ヒバ）の森のイラスト">
             <p>能登では「アテ」、全国ではヒバと呼ばれるこの木は石川県の県木で、県内のアテ人工林の約99％が能登にあります。成長はゆっくりですが、雪や日陰、病害に強く、その香り高い木材は数百年にわたり地域の暮らしを支えてきました。</p>
             <p class="src-line">出典：石川県農林総合研究センター林業試験場「能登のアテ（能登ヒバ）」</p>
           </div>
@@ -265,8 +494,8 @@
             <img class="thumb" src="assets/img/four-generations.webp" alt="一つの斜面に四世代の木が育つ様子のイラスト">
           </summary>
           <div class="spot-body">
-            <img class="body-img" src="assets/img/four-generations.webp" alt="Illustration of trees of four generations growing on one slope">
-            <p>伝統的なアテ林では、老齢木・中齢木・若木・植えたばかりの苗という四世代の木が同じ斜面に並んで育ちます。選んだ木だけを伐り、空いた場所に植え、マツやスギも混ぜる択伐という方法で、森と収穫の両方を絶やさず続けます。日本では珍しい仕組みです。</p>
+            <img class="body-img" src="assets/img/four-generations.webp" alt="一つの斜面に四世代の木が育つ様子のイラスト">
+            <p>伝統的なアテ林では、老齢木・中齢木・若木・植えたばかりの苗という四世代の木が同じ斜面に並んで育ちます。選んだ木だけを伐り、空いた場所に植える択伐という方法で、森と収穫の両方を絶やさず続けます。日本では珍しい仕組みです。</p>
             <p class="src-line">出典：石川県農林総合研究センター林業試験場「能登のアテ（能登ヒバ）」</p>
           </div>
         </details>
@@ -281,7 +510,7 @@
             <img class="thumb" src="assets/img/local-varieties.webp" alt="異なる土地の品種の木が並ぶイラスト">
           </summary>
           <div class="spot-body">
-            <img class="body-img" src="assets/img/local-varieties.webp" alt="Illustration of four different local tree varieties in a row">
+            <img class="body-img" src="assets/img/local-varieties.webp" alt="異なる土地の品種の木が並ぶイラスト">
             <p>長い年月をかけた各地の選抜で、土地に合った約30のアテ品種が生まれました。輪島周辺では曲がりのあるマアテ、穴水周辺では成長の早いクサアテ、珠洲や能登町ではゆっくり育つスズアテが中心です。挿し木がよく根づくため、家の系統が何代も受け継がれてきました。</p>
             <p class="src-line">出典：石川県農林総合研究センター林業試験場「能登のアテ（能登ヒバ）」</p>
           </div>
@@ -297,32 +526,28 @@
             <img class="thumb" src="assets/img/ate-wood.webp" alt="積まれたアテの丸太と赤い漆器の椀のイラスト">
           </summary>
           <div class="spot-body">
-            <img class="body-img" src="assets/img/ate-wood.webp" alt="Illustration of stacked ate logs and a red lacquerware bowl">
+            <img class="body-img" src="assets/img/ate-wood.webp" alt="積まれたアテの丸太と赤い漆器の椀のイラスト">
             <p>アテ材は腐りにくく、すっきりした香りがあるため、能登の家づくりの主役です。日本を代表する工芸・輪島塗の木地としても使われています。近年は集成材やCLTパネルなど、現代の建築への活用も研究されています。</p>
             <p class="src-line">出典：石川県農林総合研究センター林業試験場「能登のアテ（能登ヒバ）」</p>
           </div>
         </details>
       </article>
     </div>
-  </section>
 
-  <section class="block" id="harvest">
-    <h2>The Harvest</h2>
-    <p class="sec-lead">What the forest gives back: mushrooms worth more than steak — and the oak logs that make them possible.</p>
-
+    <h3 class="stage-sub">森の恵み ― 原木しいたけ</h3>
     <div class="spots">
       <article class="spot" id="spot-5">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">OKU-NOTO</span>
-            <h3>Noto Temari — The King of Log-Grown Shiitake</h3>
-            <p class="teaser">Thick as a steak, and nicknamed "the abalone of the mountains".</p>
-            <img class="thumb" src="assets/img/noto-temari.webp" alt="Illustration of shiitake mushrooms growing on an oak log">
+            <span class="ward">奥能登</span>
+            <h3>能登てまり ― 原木しいたけの王様</h3>
+            <p class="teaser">肉厚はステーキ並み。「山のアワビ」と呼ばれる最高級の原木しいたけ。</p>
+            <img class="thumb" src="assets/img/noto-temari.webp" alt="原木に育つしいたけのイラスト">
           </summary>
           <div class="spot-body">
-            <img class="body-img" src="assets/img/noto-temari.webp" alt="Illustration of shiitake mushrooms growing on an oak log">
-            <p>In Oku-Noto, fresh shiitake grown outdoors on oak logs are branded "Noto 115". The very best of them — caps at least 8 cm wide and flesh 3 cm thick — earn the premium name "Noto Temari". Grown slowly on logs rather than in factories, they are dense and fragrant, and ship from late December to March.</p>
-            <p class="src-line">Source: Ishikawa Prefecture brand produce guide (Oku-Noto log-grown shiitake council)</p>
+            <img class="body-img" src="assets/img/noto-temari.webp" alt="原木に育つしいたけのイラスト">
+            <p>奥能登では、屋外で原木に育てた生しいたけを「能登115」としてブランド化しています。その中でも、かさの直径8cm以上・肉厚3cm以上の最上級品だけが「能登てまり」の名を許されます。原木でゆっくり育つため香り高く締まった実に育ち、出荷は12月下旬から3月にかけてです。</p>
+            <p class="src-line">出典：石川県ブランド産品資料（奥能登原木しいたけ活性化協議会）</p>
           </div>
         </details>
       </article>
@@ -330,38 +555,34 @@
       <article class="spot" id="spot-6">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">NOTO TOWN</span>
-            <h3>The Log Behind the Mushroom</h3>
-            <p class="teaser">Great shiitake need great oak — and good oak logs are getting hard to find.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a pile of cut oak logs with a green sprout"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <span class="ward">能登町</span>
+            <h3>きのこの裏側にある原木</h3>
+            <p class="teaser">良いしいたけには良い原木。けれど、その原木が手に入りにくくなっています。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="積まれた原木と芽吹きのイラスト"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a pile of cut oak logs with a green sprout"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-            <p>Log-grown shiitake starts with konara oak logs — but suitable oak stands are shrinking and the people who cut logs are fewer, so log prices keep rising. Prefectural researchers in Noto Town are now trialling kunugi oak instead: in 2024–25 tests it grew heavier mushrooms, with more of them reaching top Noto Temari grade.</p>
-            <p class="src-line">Source: Ishikawa Prefectural Forestry Research Report No. 57 (2026)</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="積まれた原木と芽吹きのイラスト"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <p>原木しいたけ栽培はコナラの原木から始まります。ところが適したコナラ林は減り、原木を伐る人も減って、原木価格は上がり続けています。能登町の県の研究者はクヌギへの代替を試験中で、2024〜25年の試験ではクヌギ原木のほうが重いしいたけが育ち、能登てまり級の割合も高くなりました。</p>
+            <p class="src-line">出典：石川県林業試験場研究報告 No.57（2026）</p>
           </div>
         </details>
       </article>
     </div>
-  </section>
 
-  <section class="block" id="satoyama">
-    <h2>The Satoyama</h2>
-    <p class="sec-lead">Woodland, fields and sea, managed as one living system — recognised by the UN, and kept alive by trained newcomers.</p>
-
+    <h3 class="stage-sub">里山の風景 ― 世界が守ると決めた場所</h3>
     <div class="spots">
       <article class="spot" id="spot-7">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">GIAHS · FAO</span>
-            <h3>A Landscape the World Chose to Keep</h3>
-            <p class="teaser">In 2011 the UN named Noto's satoyama and satoumi a world agricultural heritage.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of terraced fields between woodland and the sea"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
+            <span class="ward">世界農業遺産</span>
+            <h3>世界が守ると決めた風景</h3>
+            <p class="teaser">2011年、国連が能登の里山里海を世界農業遺産に認定しました。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="森と棚田と海が続く里山のイラスト"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of terraced fields between woodland and the sea"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
-            <p>In June 2011, the FAO designated "Noto's Satoyama and Satoumi" a Globally Important Agricultural Heritage System (GIAHS) — the first such designation in a developed country, shared with Sado Island. It honours a living system where managed woodland, terraced fields and the sea sustain one another, and traditions like the Aenokoto rite survive.</p>
-            <p class="src-line">Source: Ministry of Agriculture, Forestry and Fisheries (MAFF), GIAHS materials</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="森と棚田と海が続く里山のイラスト"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
+            <p>2011年6月、国連食糧農業機関（FAO）は「能登の里山里海」を世界農業遺産（GIAHS）に認定しました。先進国では佐渡と並ぶ初の認定です。手入れされた森、棚田、海が一体となって命を支え、あえのことのような伝統行事が今も息づく「生きた仕組み」が評価されました。</p>
+            <p class="src-line">出典：農林水産省 世界農業遺産（GIAHS）資料</p>
           </div>
         </details>
       </article>
@@ -369,38 +590,34 @@
       <article class="spot" id="spot-8">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">KANAZAWA UNIVERSITY</span>
-            <h3>Training New Keepers of the Hills</h3>
-            <p class="teaser">A university program turns city newcomers into Noto's next satoyama leaders.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a young seedling sprouting at sunrise"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
+            <span class="ward">金沢大学</span>
+            <h3>里山の新しい守り手を育てる</h3>
+            <p class="teaser">都市からの移住者を、里山の担い手に変える大学のプログラム。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="朝日の中で芽吹く苗のイラスト"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a young seedling sprouting at sunrise"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
-            <p>Since 2007, Kanazawa University's Noto Satoyama Meister program has trained young people — locals and city migrants alike — in eco-friendly farming and forestry over two years in Noto. Its first phase produced 62 graduates, and 14 newcomers from outside Noto settled there to work the land.</p>
-            <p class="src-line">Source: Kanazawa University, Satoyama-Satoumi Project</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="朝日の中で芽吹く苗のイラスト"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
+            <p>金沢大学の「能登里山マイスター」養成プログラムは2007年以来、地元の若者や都市からの移住者を対象に、環境に配慮した農林業を2年間で教えています。第1期では62人が修了し、能登の外から来た14人がこの地に定住して農林業に就きました。私たちの研修が目指す「担い手を増やす」取り組みの先行事例です。</p>
+            <p class="src-line">出典：金沢大学 里山里海プロジェクト</p>
           </div>
         </details>
       </article>
     </div>
-  </section>
 
-  <section class="block" id="people">
-    <h2>People &amp; Recovery</h2>
-    <p class="sec-lead">Fewer hands tend these forests every year. Then, on 1 January 2024, the ground itself moved. This is forestry's road back.</p>
-
+    <h3 class="stage-sub">人と復旧 ― 森を守る人々</h3>
     <div class="spots">
       <article class="spot" id="spot-9">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">ISHIKAWA</span>
-            <h3>Half the Hands It Used to Have</h3>
-            <p class="teaser">Ishikawa's forestry workforce has halved in 20 years. The answer: new blood and drones.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a survey drone flying over a forest canopy"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <span class="ward">石川県</span>
+            <h3>担い手は20年で半分に</h3>
+            <p class="teaser">石川県の林業従事者は約480人。森の手入れの担い手が足りません。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="森の上を飛ぶ測量ドローンのイラスト"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a survey drone flying over a forest canopy"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-            <p>Ishikawa's forestry workforce has halved in twenty years, to around 480 people — even as the need for thinning grows. The prefecture now recruits newcomers through long-term work placements, and trains operators in smart forestry: drones that survey the stands, and ICT-guided harvesters that cut with precision.</p>
-            <p class="src-line">Source: Ishikawa Prefecture, Forest Environment Transfer Tax case studies (FY2022)</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="森の上を飛ぶ測量ドローンのイラスト"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <p>石川県の林業従事者は20年で半減し、約480人になりました。間伐など森の手入れの必要性は増えているのに、担い手が追いつきません。県は長期の就業体験による新規参入の促進や、ドローン測量・ICT林業機械といったスマート林業の担い手育成で応えようとしています。</p>
+            <p class="src-line">出典：石川県 森林環境譲与税の取組事例（令和4年度）</p>
           </div>
         </details>
       </article>
@@ -408,15 +625,15 @@
       <article class="spot" id="spot-10">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">2024 EARTHQUAKE</span>
-            <h3>When the Mountains Moved</h3>
-            <p class="teaser">The 2024 earthquake scarred Noto's forests — 340 slope failures, one 40 hectares wide.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a mountain slope with a landslide scar"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
+            <span class="ward">2024年 能登半島地震</span>
+            <h3>山が動いた日</h3>
+            <p class="teaser">山腹崩壊340箇所。最大のものは約40ヘクタールに及びました。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="崩れた山肌のイラスト"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a mountain slope with a landslide scar"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
-            <p>The January 2024 Noto Peninsula earthquake tore through the region's forests. Ishikawa Prefecture recorded 340 slope collapses — the largest about 40 hectares, in Wajima. Forest roads, the only way into most stands, were damaged at 1,978 points along 228 routes in Oku-Noto's two cities and two towns.</p>
-            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="崩れた山肌のイラスト"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
+            <p>2024年1月の能登半島地震は、地域の森にも深い傷を残しました。石川県の記録では山腹崩壊は340箇所、最大のものは輪島市で約40ヘクタール。森へ入る唯一の道である林道は、奥能登2市2町で228路線・1,978箇所が被災しました。</p>
+            <p class="src-line">出典：石川県 能登半島地震アーカイブ「林業編」</p>
           </div>
         </details>
       </article>
@@ -424,15 +641,15 @@
       <article class="spot" id="spot-11">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">WAJIMA</span>
-            <h3>The Back Roads That Became Lifelines</h3>
-            <p class="teaser">Built for timber trucks, Noto's forest roads carried whole villages through the disaster.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a winding forest road with a small truck"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
+            <span class="ward">輪島市</span>
+            <h3>命綱になった林道</h3>
+            <p class="teaser">木材を運ぶために作られた道が、集落と人をつなぎ直しました。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="山道を走る小さなトラックのイラスト"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a winding forest road with a small truck"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
-            <p>When the quake and landslides closed the national and prefectural roads, some hamlets were cut off entirely. In Wajima, two forest roads — the Koike and Osawa lines — were cleared and opened as detours, carrying supplies and letting residents reach their homes. Phone companies also used forest roads to reach mountaintop base stations.</p>
-            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="山道を走る小さなトラックのイラスト"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
+            <p>地震と土砂崩れで国道・県道が寸断され、孤立した集落もありました。輪島市では、林道の小池線と大沢線が迂回路として開かれ、物資の輸送や住民の帰宅を支えました。通信会社が山頂の基地局へ向かう道としても林道が使われています。森の道は、非常時の命綱でもあるのです。</p>
+            <p class="src-line">出典：石川県 能登半島地震アーカイブ「林業編」</p>
           </div>
         </details>
       </article>
@@ -440,24 +657,55 @@
       <article class="spot" id="spot-12">
         <details class="spot-acc">
           <summary class="spot-head">
-            <span class="ward">NOTO FOREST COOPERATIVE</span>
-            <h3>First Chainsaws on the Scene</h3>
-            <p class="teaser">Its own office lay damaged — yet the Forest Cooperative was first out clearing roads.</p>
-            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a fallen tree being cleared from a forest road"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
+            <span class="ward">能登森林組合</span>
+            <h3>最初にチェーンソーを入れた人々</h3>
+            <p class="teaser">自らの事務所も被災しながら、真っ先に道路の復旧へ向かいました。</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="倒木が処理される林道のイラスト"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
           </summary>
           <div class="spot-body">
-            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a fallen tree being cleared from a forest road"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
-            <p>The Noto Forest Cooperative, which tends forests across Oku-Noto, lost the use of its own building in the quake, and some of its staff had to evacuate. Even so, its remaining crews were among the first out — cutting fallen trees off blocked roads and felling damaged timber as the recovery began.</p>
-            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="倒木が処理される林道のイラスト"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
+            <p>奥能登の森を預かる能登森林組合は、地震で事務所が使えなくなり、職員の中には避難を余儀なくされた人もいました。それでも残った班員たちは真っ先に現場へ出て、道路を塞ぐ倒木を伐り、被災した木の処理から復旧を始めました。研修で参加者を受け入れるのは、こうした人々です。</p>
+            <p class="src-line">出典：石川県 能登半島地震アーカイブ「林業編」</p>
           </div>
         </details>
       </article>
     </div>
   </section>
 
-  <footer>
-    <p>能登の林業ガイド ― 能登での里山研修をきっかけに生まれた、非公式のファンメイドページです。</p>
-    <p>事実は各記事に記した公的出典で確認しています。イラストはオリジナル作品で、実際の場所の写真ではありません。</p>
+  <!-- ================= price ================= -->
+  <section class="block" id="price">
+    <div class="sec-head">
+      <div class="en">PRICE</div>
+      <h2>料金</h2>
+      <p class="sec-lead">休職者1人の損失が約422万円と試算されるなかで、予防のための投資として設計した価格です。参加費は、森の担い手への還元まで含んだ金額になっています。</p>
+    </div>
+    <div class="price-card">
+      <table>
+        <tr><th>研修期間</th><td><strong>4泊5日</strong></td></tr>
+        <tr><th>定員</th><td><strong>1回 10名</strong></td></tr>
+        <tr><th>参加費</th><td><strong>1名 500,000円</strong></td></tr>
+        <tr><th>収益の配分</th><td>収益の<strong>60%</strong>を、指導にあたる林業従事者へ還元します</td></tr>
+        <tr><th>舞台</th><td>石川県・能登半島の里山（世界農業遺産「能登の里山里海」の地）</td></tr>
+      </table>
+    </div>
+    <ul class="price-notes">
+      <li>開催時期・お申し込み方法などの詳細は、現在準備中です。</li>
+      <li>企業版ふるさと納税や人材開発系の助成金と組み合わせ、実質負担を下げる設計も可能です（適用の可否は、各制度の最新情報と自治体の計画によります）。</li>
+      <li>参加費の金額と収益配分の設計は、企画資料に基づきます。</li>
+    </ul>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-band" id="contact">
+    <h2>疲れたら、森へ。</h2>
+    <p>導入のご相談・資料のご請求は、現在準備中です。<br>森はいつもそこにあります。公開まで、今しばらくお待ちください。</p>
+    <span class="cta-btn">お問い合わせ（準備中）</span>
+  </section>
+
+  <footer class="site">
+    <p class="fname">能登里山研修</p>
+    <p>2つの「不」を解く、里山の林業体験プログラム。</p>
+    <p>本ページの能登の林業・里山に関する記述は、石川県・農林水産省・金沢大学などの公的資料に基づき、各項目に出典を記しています。プログラムの内容と金額は企画資料（2026年11月）に基づくものです。イラストはオリジナル作品で、実際の場所の写真ではありません。</p>
     <p>復興の途上にある能登の人々への敬意を込めて。</p>
   </footer>
 
@@ -488,7 +736,7 @@
   var legend = document.getElementById('embed-legend');
   var bounds = [];
   SPOTS.forEach(function (s) {
-    var color = s.color || '#2f7d46';
+    var color = s.color || '#2e5339';
     if (legend) {
       var chip = document.createElement('span');
       chip.className = 'chip';
@@ -506,7 +754,7 @@
       '<span class="pop-ward" style="background:' + color + '">' + s.area + '</span>' +
       '<div class="pop-name">' + s.name + '</div>' +
       '<p class="pop-desc">' + s.desc + '</p>' +
-      '<a class="pop-link" href="' + s.anchor + '">記事を読む →</a>' +
+      '<a class="pop-link" href="' + s.anchor + '">詳しく見る →</a>' +
       (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
     L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
     bounds.push([s.lat, s.lng]);

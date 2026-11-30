@@ -3,40 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>能登の林業 2Dマップ ― 能登の林業ガイド</title>
+<title>舞台マップ ― 能登里山研修</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<meta name="description" content="能登の林業ガイドの記事の舞台を示すピンマップ。輪島市・穴水町・七尾市・能登町・珠洲市。ピンは公表された情報で位置を確認できた場所だけに置いています。">
+<meta name="description" content="能登里山研修の舞台を示すピンマップ。輪島市・穴水町・七尾市・能登町・珠洲市。ピンは公表された情報で位置を確認できた場所だけに置いています。">
 <style>
   :root {
-    --ink: #243322;
-    --muted: #5c6b57;
-    --accent2: #2f7d46;
-    --card-border: #d3e6bd;
+    --ink: #26302a;
+    --muted: #5f6d63;
+    --accent2: #2e5339;
+    --card-border: #e1ded0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    font-family: "Hiragino Sans", "Noto Sans JP",
       "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
     color: var(--ink); display: flex; flex-direction: column;
     -webkit-font-smoothing: antialiased;
   }
   header {
     padding: 14px 18px 10px;
-    background: linear-gradient(120deg, #a8d97c, #5da24e 55%, #2f7d46);
+    background: #2e5339;
   }
-  header .back { font-size: 13px; font-weight: 900; color: #14532a; text-decoration: none; }
-  header h1 { font-size: clamp(20px, 5vw, 27px); font-weight: 900; color: #12351d; margin-top: 2px; }
-  header p { font-size: 13.5px; font-weight: 600; color: #2c5233; margin-top: 2px; }
+  header .back { font-size: 13px; font-weight: 700; color: #cfddd0; text-decoration: none; }
+  header h1 { font-size: clamp(20px, 5vw, 27px); font-weight: 700; color: #fff; margin-top: 2px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  header p { font-size: 13.5px; font-weight: 600; color: #cfddd0; margin-top: 2px; }
   .legend {
     display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px;
-    background: #fff; border-bottom: 2px solid #dcecc8; scrollbar-width: none;
+    background: #fff; border-bottom: 1px solid #e1ded0; scrollbar-width: none;
   }
   .legend::-webkit-scrollbar { display: none; }
   .chip {
     flex: none; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12.5px; font-weight: 800; color: #243322;
-    background: #f3f8ea; border: 2px solid #dcecc8; border-radius: 999px; padding: 3px 11px 3px 8px;
+    font-size: 12.5px; font-weight: 700; color: #26302a;
+    background: #f7f5ef; border: 1px solid #e1ded0; border-radius: 999px; padding: 3px 11px 3px 8px;
   }
   .chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
   #map { flex: 1; width: 100%; background: #eaf4fb; }
@@ -48,26 +48,26 @@
     box-shadow: 0 3px 8px rgba(30, 40, 60, .35);
   }
   .leaflet-popup-content-wrapper { border-radius: 16px; }
-  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #243322; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #26302a; }
   .pop-ward {
-    display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em;
     color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px;
   }
-  .pop-name { font-size: 17px; font-weight: 900; color: #243322; line-height: 1.35; }
-  .pop-desc { font-size: 13.5px; color: #4a5568; margin-top: 5px; }
+  .pop-name { font-size: 16px; font-weight: 700; color: #26302a; line-height: 1.35; }
+  .pop-desc { font-size: 13px; color: #5f6d63; margin-top: 5px; }
   .pop-link {
     display: inline-block; margin-top: 9px; text-decoration: none;
-    background: #2f7d46; color: #fff; font-weight: 900; font-size: 13.5px;
-    border-radius: 999px; padding: 7px 14px;
+    background: #2e5339; color: #fff; font-weight: 700; font-size: 13px;
+    border-radius: 999px; padding: 6px 14px;
   }
-  .pop-note { font-size: 11.5px; color: #8a93a5; margin-top: 7px; }
+  .pop-note { font-size: 11.5px; color: #9aa294; margin-top: 7px; }
 </style>
 </head>
 <body>
   <header>
-    <a class="back" href="index.html">← 能登の林業ガイドへ戻る</a>
-    <h1>🗺️ 能登の林業 2Dマップ</h1>
-    <p>ピンをタップすると記事へ移動します。ピンは各記事の舞台となった市町を示しています。</p>
+    <a class="back" href="index.html">← 能登里山研修トップへ戻る</a>
+    <h1>舞台マップ ― 能登の里山</h1>
+    <p>ピンをタップすると各紹介へ移動します。ピンは各紹介の舞台となった市町を示しています。</p>
   </header>
   <div class="legend" id="legend"></div>
   <div id="map" aria-label="能登半島の林業スポットの地図"></div>
@@ -104,7 +104,7 @@
       '<span class="pop-ward" style="background:' + color + '">' + s.area + '</span>' +
       '<div class="pop-name">' + s.name + '</div>' +
       '<p class="pop-desc">' + s.desc + '</p>' +
-      '<a class="pop-link" href="index.html' + s.anchor + '">記事を読む →</a>' +
+      '<a class="pop-link" href="index.html' + s.anchor + '">詳しく見る →</a>' +
       (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
     L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
     bounds.push([s.lat, s.lng]);
