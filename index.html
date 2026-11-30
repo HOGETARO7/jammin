@@ -89,7 +89,8 @@
   .hero-img figcaption { font-size: 11.5px; color: var(--muted); padding: 8px 4px 0; background: var(--bg); box-shadow: none; }
 
   /* ---------- sections ---------- */
-  section.block { margin-top: 72px; }
+  section.block { margin-top: 72px; scroll-margin-top: 84px; }
+  .cta-band { scroll-margin-top: 84px; }
   .sec-head { margin-bottom: 26px; }
   .sec-head .en { font-size: 11.5px; letter-spacing: .3em; color: var(--gold); font-weight: 700; }
   section.block h2 { font-size: clamp(23px, 4.4vw, 30px); font-weight: 700; letter-spacing: .03em; margin-top: 6px; }
@@ -250,6 +251,10 @@
   .price-card tr:first-child th, .price-card tr:first-child td { border-top: none; }
   .price-card th { width: 30%; color: var(--green); font-weight: 700; background: var(--green-soft); white-space: nowrap; }
   .price-card td strong { font-size: 18px; }
+  @media (max-width: 600px) {
+    .price-card th, .price-card td { display: block; width: auto; padding: 12px 18px; }
+    .price-card td { border-top: none; padding-top: 4px; }
+  }
   .price-notes { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
   .price-notes li { margin-left: 20px; margin-top: 4px; }
 
