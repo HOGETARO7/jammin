@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noto Forestry 2D Map — Noto Forestry Guide</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="description" content="Pin map of the story locations in the Noto Forestry Guide: Wajima, Anamizu, Nanao, Noto Town and Suzu. Pins are placed only where the location was confirmed from published sources.">
+<style>
+  :root {
+    --ink: #243322;
+    --muted: #5c6b57;
+    --accent2: #2f7d46;
+    --card-border: #d3e6bd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+      "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+    color: var(--ink); display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    padding: 14px 18px 10px;
+    background: linear-gradient(120deg, #a8d97c, #5da24e 55%, #2f7d46);
+  }
+  header .back { font-size: 13px; font-weight: 900; color: #14532a; text-decoration: none; }
+  header h1 { font-size: clamp(20px, 5vw, 27px); font-weight: 900; color: #12351d; margin-top: 2px; }
+  header p { font-size: 13.5px; font-weight: 600; color: #2c5233; margin-top: 2px; }
+  .legend {
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px;
+    background: #fff; border-bottom: 2px solid #dcecc8; scrollbar-width: none;
+  }
+  .legend::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 800; color: #243322;
+    background: #f3f8ea; border: 2px solid #dcecc8; border-radius: 999px; padding: 3px 11px 3px 8px;
+  }
+  .chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
+  #map { flex: 1; width: 100%; background: #eaf4fb; }
+  footer { font-size: 11.5px; color: #8a7a5f; padding: 7px 14px; background: #fff; line-height: 1.6; }
+  .pin {
+    width: 30px; height: 30px; border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
+    border: 3px solid #fff;
+    box-shadow: 0 3px 8px rgba(30, 40, 60, .35);
+  }
+  .leaflet-popup-content-wrapper { border-radius: 16px; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #243322; }
+  .pop-ward {
+    display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
+    color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px;
+  }
+  .pop-name { font-size: 17px; font-weight: 900; color: #243322; line-height: 1.35; }
+  .pop-desc { font-size: 13.5px; color: #4a5568; margin-top: 5px; }
+  .pop-link {
+    display: inline-block; margin-top: 9px; text-decoration: none;
+    background: #2f7d46; color: #fff; font-weight: 900; font-size: 13.5px;
+    border-radius: 999px; padding: 7px 14px;
+  }
+  .pop-note { font-size: 11.5px; color: #8a93a5; margin-top: 7px; }
+</style>
+</head>
+<body>
+  <header>
+    <a class="back" href="index.html">← Back to the Noto Forestry Guide</a>
+    <h1>🗺️ Noto Forestry 2D Map</h1>
+    <p>Tap a pin to jump to its story. Pins mark the towns and cities where each story is rooted.</p>
+  </header>
+  <div class="legend" id="legend"></div>
+  <div id="map" aria-label="Map of the Noto Peninsula forestry locations"></div>
+  <footer>Map data © OpenStreetMap contributors / Pins are placed only where the location was confirmed from published sources (municipality reference points).</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="spots.js"></script>
+<script>
+(function () {
+  if (!window.L || !window.SPOTS) return;
+  var map = L.map('map');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var legend = document.getElementById('legend');
+  var bounds = [];
+  SPOTS.forEach(function (s) {
+    var color = s.color || '#2f7d46';
+    if (legend) {
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = '<span class="dot" style="background:' + color + '"></span>' + s.name;
+      legend.appendChild(chip);
+    }
+    var icon = L.divIcon({
+      className: '',
+      html: '<div class="pin" style="background:' + color + '"></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 28],
+      popupAnchor: [0, -26]
+    });
+    var pop =
+      '<span class="pop-ward" style="background:' + color + '">' + s.area + '</span>' +
+      '<div class="pop-name">' + s.name + '</div>' +
+      '<p class="pop-desc">' + s.desc + '</p>' +
+      '<a class="pop-link" href="index.html' + s.anchor + '">Read the story →</a>' +
+      (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
+    L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
+    bounds.push([s.lat, s.lng]);
+  });
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [26, 26] });
+  } else {
+    map.setView([37.3, 137.0], 9);
+  }
+})();
+</script>
+</body>
+</html>

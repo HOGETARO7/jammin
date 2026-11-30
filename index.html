@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noto Forestry Guide — Ate Forests, Log-Grown Shiitake and the Satoyama of Noto, Ishikawa</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="description" content="A fan-made field guide to the forests of Japan's Noto Peninsula: ate (Noto hiba) selective-cut forestry, premium log-grown shiitake 'Noto Temari', the GIAHS-recognised satoyama landscape, the people who tend it, and the forests' road back from the 2024 earthquake. Every fact checked against public sources.">
+<style>
+  :root {
+    --bg: #f3f8ea;
+    --ink: #243322;
+    --muted: #5c6b57;
+    --card: #ffffff;
+    --card-border: #d3e6bd;
+    --accent: #e8641e;
+    --accent2: #2f7d46;
+    --sun: #ffb703;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+      "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(700px 420px at 88% -5%, rgba(255, 183, 3, 0.20), transparent 60%),
+      radial-gradient(760px 520px at -12% 26%, rgba(47, 125, 70, 0.13), transparent 60%),
+      radial-gradient(900px 640px at 50% 112%, rgba(232, 100, 30, 0.10), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 36px 0 10px; animation: rise .8s ease both; }
+  .hero .kicker {
+    display: inline-block; font-size: 13px; letter-spacing: .34em; color: #1e5c33;
+    border: 2px solid rgba(47, 125, 70, 0.55); border-radius: 999px; padding: 4px 18px 4px 22px;
+    background: rgba(47, 125, 70, 0.08); font-weight: 800;
+  }
+  h1 {
+    font-size: clamp(32px, 7.6vw, 54px); font-weight: 900; letter-spacing: .03em; line-height: 1.3;
+    margin-top: 22px;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent2), #7ab648 55%, var(--accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { font-size: clamp(16px, 4vw, 20px); font-weight: 800; margin-top: 12px; letter-spacing: .03em; }
+  .hero p.lead { color: var(--muted); font-size: 15.5px; max-width: 660px; margin: 14px auto 0; }
+
+  /* ---------- embedded 2D map ---------- */
+  .map2d-embed {
+    margin: 30px auto 0; text-align: left; color: #243322;
+    background: #f3f8ea; border: 3px solid #e6f2d4; border-radius: var(--radius);
+    box-shadow: 0 10px 24px rgba(90, 140, 60, 0.28); overflow: hidden;
+  }
+  .map2d-embed .me-head {
+    display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap;
+    padding: 14px 18px 12px;
+    background: linear-gradient(120deg, #a8d97c, #5da24e 55%, #2f7d46);
+  }
+  .map2d-embed .me-title { font-size: clamp(19px, 4.6vw, 24px); font-weight: 900; color: #12351d; }
+  .map2d-embed .me-note { font-size: 13px; font-weight: 600; color: #2c5233; }
+  .map2d-embed .me-open {
+    margin-left: auto; font-size: 13.5px; font-weight: 900; color: #14532a;
+    text-decoration: none; white-space: nowrap;
+  }
+  .map2d-embed .me-legend {
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px;
+    background: #fff; border-bottom: 2px solid #dcecc8; scrollbar-width: none;
+  }
+  .map2d-embed .me-legend::-webkit-scrollbar { display: none; }
+  .map2d-embed .chip {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 800; color: #243322;
+    background: #f3f8ea; border: 2px solid #dcecc8; border-radius: 999px; padding: 3px 11px 3px 8px;
+  }
+  .map2d-embed .chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
+  #embed-map { width: 100%; height: 70vh; min-height: 420px; background: #eaf4fb; }
+  .map2d-embed .me-foot { font-size: 11.5px; color: #8a7a5f; padding: 7px 14px; background: #fff; line-height: 1.6; }
+  .pin {
+    width: 30px; height: 30px; border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
+    border: 3px solid #fff;
+    box-shadow: 0 3px 8px rgba(30, 40, 60, .35);
+  }
+  .leaflet-popup-content-wrapper { border-radius: 16px; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #243322; }
+  .pop-ward {
+    display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
+    color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px;
+  }
+  .pop-name { font-size: 17px; font-weight: 900; color: #243322; line-height: 1.35; }
+  .pop-desc { font-size: 13.5px; color: #4a5568; margin-top: 5px; }
+  .pop-link {
+    display: inline-block; margin-top: 9px; text-decoration: none;
+    background: #2f7d46; color: #fff; font-weight: 900; font-size: 13.5px;
+    border-radius: 999px; padding: 7px 14px;
+  }
+  .pop-note { font-size: 11.5px; color: #8a93a5; margin-top: 7px; }
+
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px;
+  }
+  nav.toc a {
+    color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 800;
+    border: 2px solid var(--card-border); border-radius: 999px; padding: 6px 18px;
+    background: #fff; transition: background .2s ease, transform .2s ease;
+  }
+  nav.toc a:hover { background: #e9f4da; transform: translateY(-2px); }
+
+  /* ---------- sections ---------- */
+  section.block { margin-top: 54px; animation: rise .8s ease both; }
+  section.block h2 {
+    font-size: clamp(21px, 5vw, 26px); font-weight: 900; letter-spacing: .05em;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  }
+  section.block h2::after {
+    content: ""; flex: 1; height: 2px;
+    background: linear-gradient(90deg, rgba(47, 125, 70, 0.55), transparent);
+  }
+  section.block .sec-lead { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+
+  footer a { color: var(--accent2); }
+
+  /* ---------- spots ---------- */
+  .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .spot {
+    background: var(--card); border: 2px solid var(--card-border); border-radius: var(--radius);
+    padding: 0;
+    box-shadow: 0 10px 22px rgba(90, 140, 60, 0.14);
+    transition: transform .25s ease, box-shadow .25s ease;
+    scroll-margin-top: 16px;
+  }
+  .spot:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(90, 140, 60, 0.22); }
+
+  /* ---------- accordion ---------- */
+  .spot-acc { display: block; }
+  .spot-head {
+    display: block; list-style: none; cursor: pointer; position: relative;
+    padding: 20px 52px 20px 22px; border-radius: var(--radius);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .spot-head::-webkit-details-marker { display: none; }
+  .spot-head::marker { content: none; }
+  .spot-head::after {
+    content: "＋"; position: absolute; right: 16px; top: 18px;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; line-height: 1; color: #40260d;
+    background: linear-gradient(135deg, #ffd166, #ff9f45);
+    box-shadow: 0 4px 10px rgba(255, 140, 50, 0.35);
+  }
+  .spot-acc[open ] .spot-head::after { content: "−"; }
+  .spot-head:hover { background: rgba(122, 182, 72, 0.08); }
+  .spot-head:focus-visible { outline: 2px solid var(--accent2); outline-offset: -2px; }
+  .spot-head:has(.thumb) { padding-right: 112px; min-height: 152px; }
+  .spot-head .thumb {
+    position: absolute; right: 16px; top: 56px;
+    width: 84px; height: 84px;
+    border-radius: 12px; border: 2px solid var(--card-border);
+    box-shadow: 0 6px 16px rgba(60, 90, 30, 0.25);
+  }
+  .spot-head img.thumb { object-fit: cover; }
+  .spot-head .teaser {
+    margin-top: 7px; font-size: 13.5px; font-weight: 700; line-height: 1.6;
+    color: #cf5a17;
+  }
+  .spot-body .body-img {
+    display: block; width: 100%; height: 220px;
+    border-radius: 14px; margin: 2px 0 14px;
+    border: 2px solid var(--card-border);
+  }
+  .spot-body img.body-img { object-fit: cover; }
+  .spot-body { padding: 0 22px 22px; }
+  .spot-body p:first-child { margin-top: 0; }
+  .spot .ward {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    color: #1e5c33; border: 2px solid rgba(47, 125, 70, 0.45);
+    background: rgba(47, 125, 70, 0.08); border-radius: 999px; padding: 1px 12px; margin-bottom: 10px;
+  }
+  .spot h3 { font-size: 17.5px; font-weight: 900; line-height: 1.45; }
+  .spot p { color: var(--muted); font-size: 14.5px; margin-top: 6px; line-height: 1.75; }
+  .spot p.src-line { font-size: 12.5px; color: #98a0ae; margin-top: 10px; }
+
+  footer {
+    text-align: center; color: #98a0ae; font-size: 12.5px; margin-top: 60px;
+    letter-spacing: .03em; line-height: 2;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 640px) {
+    .spots { grid-template-columns: 1fr; }
+    .wrap { padding: 28px 16px 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">NOTO FORESTRY GUIDE</span>
+    <h1>Deep in the <span class="grad">Forests of Noto</span></h1>
+    <p class="tagline">Ate cedar country, mushroom mountains, and a landscape the world chose to keep.</p>
+    <p class="lead">A fan-made field guide to the forests of the Noto Peninsula, Ishikawa — home of ate (Noto hiba) forestry, premium log-grown shiitake, and a satoyama landscape recognised as a world agricultural heritage. Every fact here is checked against public sources, noted in each story. Born from a satoyama training stay in Noto.</p>
+
+    <div class="map2d-embed" id="map2d">
+      <div class="me-head">
+        <span class="me-title">🗺️ Noto Forestry 2D Map</span>
+        <span class="me-note">Find the story locations by pin. Tap a pin to jump to its article.</span>
+        <a class="me-open" href="map2d.html">Open the full map →</a>
+      </div>
+      <div class="me-legend" id="embed-legend"></div>
+      <div id="embed-map" aria-label="Map of the Noto Peninsula forestry locations"></div>
+      <p class="me-foot">Map data © OpenStreetMap contributors / Pins are placed only where the location was confirmed from published sources (municipality reference points).</p>
+    </div>
+
+    <nav class="toc">
+      <a href="#map2d">2D Map</a>
+      <a href="#trees">The Trees</a>
+      <a href="#harvest">The Harvest</a>
+      <a href="#satoyama">The Satoyama</a>
+      <a href="#people">People &amp; Recovery</a>
+    </nav>
+  </header>
+
+  <section class="block" id="trees">
+    <h2>The Trees</h2>
+    <p class="sec-lead">Noto grows a tree found almost nowhere else in Japan — and grows it in a way found almost nowhere else, either.</p>
+
+    <div class="spots">
+      <article class="spot" id="spot-1">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">NOTO PENINSULA</span>
+            <h3>Noto Hiba (Ate) — The Tree That Defines Noto</h3>
+            <p class="teaser">Slow, snow-proof and fragrant — Noto's signature tree is Ishikawa's official tree.</p>
+            <img class="thumb" src="assets/img/ate-forest.webp" alt="Illustration of an ate (hiba) forest on snowy hills">
+          </summary>
+          <div class="spot-body">
+            <img class="body-img" src="assets/img/ate-forest.webp" alt="Illustration of an ate (hiba) forest on snowy hills">
+            <p>Called <em>ate</em> in Noto and hiba elsewhere in Japan, this cypress relative is Ishikawa's official prefectural tree — and about 99% of the prefecture's planted ate forests stand in Noto. It grows slowly, but shrugs off snow, shade and disease, and its fragrant timber has shaped local life for centuries.</p>
+            <p class="src-line">Source: Ishikawa Prefectural Forestry Experiment Station, "Noto no Ate (Noto Hiba)"</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-2">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">ATE FORESTRY</span>
+            <h3>A Forest of Four Generations</h3>
+            <p class="teaser">Grandparents, parents and seedlings share one slope in Noto's rare selective-cut woods.</p>
+            <img class="thumb" src="assets/img/four-generations.webp" alt="Illustration of trees of four generations growing on one slope">
+          </summary>
+          <div class="spot-body">
+            <img class="body-img" src="assets/img/four-generations.webp" alt="Illustration of trees of four generations growing on one slope">
+            <p>In a traditional ate forest, trees of four generations — old, middle-aged, young and newly planted — grow side by side on the same slope. Foresters fell only selected trees and plant in the gaps, weaving in pine and cedar. Rare in Japan, this selective-cut system keeps both the forest and the harvest continuous.</p>
+            <p class="src-line">Source: Ishikawa Prefectural Forestry Experiment Station, "Noto no Ate (Noto Hiba)"</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-3">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">WAJIMA · SUZU · ANAMIZU · NANAO</span>
+            <h3>Local Varieties, Local Roots</h3>
+            <p class="teaser">Ma-ate in Wajima, Kusa-ate in Anamizu — every district grows its own ate.</p>
+            <img class="thumb" src="assets/img/local-varieties.webp" alt="Illustration of four different local tree varieties in a row">
+          </summary>
+          <div class="spot-body">
+            <img class="body-img" src="assets/img/local-varieties.webp" alt="Illustration of four different local tree varieties in a row">
+            <p>Centuries of local selection produced some 30 ate varieties, each matched to its home ground. Twisty Ma-ate dominates around Wajima, faster-growing Kusa-ate around Anamizu, and slow, glossy Suzu-ate around Suzu and Noto Town. Cuttings root so readily that prized family lines have been cloned for generations.</p>
+            <p class="src-line">Source: Ishikawa Prefectural Forestry Experiment Station, "Noto no Ate (Noto Hiba)"</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-4">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">WAJIMA LACQUERWARE</span>
+            <h3>Ate Wood at Work</h3>
+            <p class="teaser">From house beams to the base of Wajima lacquerware — one timber, many lives.</p>
+            <img class="thumb" src="assets/img/ate-wood.webp" alt="Illustration of stacked ate logs and a red lacquerware bowl">
+          </summary>
+          <div class="spot-body">
+            <img class="body-img" src="assets/img/ate-wood.webp" alt="Illustration of stacked ate logs and a red lacquerware bowl">
+            <p>Ate timber resists rot and carries a sharp, clean scent, making it a mainstay of house-building in Noto. It is also the base wood hidden beneath Wajima lacquerware, one of Japan's most famous crafts. Today, researchers are testing ate in laminated timber and CLT panels for modern construction.</p>
+            <p class="src-line">Source: Ishikawa Prefectural Forestry Experiment Station, "Noto no Ate (Noto Hiba)"</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="harvest">
+    <h2>The Harvest</h2>
+    <p class="sec-lead">What the forest gives back: mushrooms worth more than steak — and the oak logs that make them possible.</p>
+
+    <div class="spots">
+      <article class="spot" id="spot-5">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">OKU-NOTO</span>
+            <h3>Noto Temari — The King of Log-Grown Shiitake</h3>
+            <p class="teaser">Thick as a steak, and nicknamed "the abalone of the mountains".</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of shiitake mushrooms growing on an oak log"><rect width="240" height="160" fill="#eaf7ff"/><circle cx="205" cy="28" r="14" fill="#ffd94d"/><path d="M0 160 L0 122 L240 106 L240 160 Z" fill="#7ab648"/><g fill="#2f7d46"><polygon points="26,64 15,104 37,104"/><polygon points="26,77 12,108 40,108"/></g><rect x="30" y="100" width="178" height="26" rx="13" fill="#96622e"/><circle cx="208" cy="113" r="13" fill="#e8c890"/><circle cx="208" cy="113" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><g><rect x="69" y="97" width="8" height="13" fill="#f3e3c2"/><path d="M52 99 a21 13 0 0 1 42 0 Z" fill="#8a5a33"/><circle cx="65" cy="91" r="2.6" fill="#e8d8b8"/><circle cx="81" cy="89" r="2" fill="#e8d8b8"/></g><g><rect x="133" y="94" width="9" height="15" fill="#f3e3c2"/><path d="M112 97 a25 15 0 0 1 50 0 Z" fill="#7c4f2a"/><circle cx="127" cy="87" r="3" fill="#e8d8b8"/><circle cx="147" cy="85" r="2.4" fill="#e8d8b8"/></g></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of shiitake mushrooms growing on an oak log"><rect width="240" height="160" fill="#eaf7ff"/><circle cx="205" cy="28" r="14" fill="#ffd94d"/><path d="M0 160 L0 122 L240 106 L240 160 Z" fill="#7ab648"/><g fill="#2f7d46"><polygon points="26,64 15,104 37,104"/><polygon points="26,77 12,108 40,108"/></g><rect x="30" y="100" width="178" height="26" rx="13" fill="#96622e"/><circle cx="208" cy="113" r="13" fill="#e8c890"/><circle cx="208" cy="113" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><g><rect x="69" y="97" width="8" height="13" fill="#f3e3c2"/><path d="M52 99 a21 13 0 0 1 42 0 Z" fill="#8a5a33"/><circle cx="65" cy="91" r="2.6" fill="#e8d8b8"/><circle cx="81" cy="89" r="2" fill="#e8d8b8"/></g><g><rect x="133" y="94" width="9" height="15" fill="#f3e3c2"/><path d="M112 97 a25 15 0 0 1 50 0 Z" fill="#7c4f2a"/><circle cx="127" cy="87" r="3" fill="#e8d8b8"/><circle cx="147" cy="85" r="2.4" fill="#e8d8b8"/></g></svg>
+            <p>In Oku-Noto, fresh shiitake grown outdoors on oak logs are branded "Noto 115". The very best of them — caps at least 8 cm wide and flesh 3 cm thick — earn the premium name "Noto Temari". Grown slowly on logs rather than in factories, they are dense and fragrant, and ship from late December to March.</p>
+            <p class="src-line">Source: Ishikawa Prefecture brand produce guide (Oku-Noto log-grown shiitake council)</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-6">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">NOTO TOWN</span>
+            <h3>The Log Behind the Mushroom</h3>
+            <p class="teaser">Great shiitake need great oak — and good oak logs are getting hard to find.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a pile of cut oak logs with a green sprout"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a pile of cut oak logs with a green sprout"><rect width="240" height="160" fill="#fdf3e3"/><rect y="122" width="240" height="38" fill="#d9b380"/><g fill="#e8c890" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="20"/><circle cx="106" cy="112" r="24"/><circle cx="158" cy="105" r="19"/><circle cx="84" cy="76" r="16"/><circle cx="128" cy="80" r="14"/></g><g fill="none" stroke="#b98d4f" stroke-width="2"><circle cx="58" cy="104" r="10"/><circle cx="106" cy="112" r="12"/><circle cx="158" cy="105" r="9"/><circle cx="84" cy="76" r="7"/><circle cx="128" cy="80" r="6"/></g><path d="M84 60 q0 -12 -8 -17 M84 60 q1 -13 10 -17" stroke="#43a05c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <p>Log-grown shiitake starts with konara oak logs — but suitable oak stands are shrinking and the people who cut logs are fewer, so log prices keep rising. Prefectural researchers in Noto Town are now trialling kunugi oak instead: in 2024–25 tests it grew heavier mushrooms, with more of them reaching top Noto Temari grade.</p>
+            <p class="src-line">Source: Ishikawa Prefectural Forestry Research Report No. 57 (2026)</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="satoyama">
+    <h2>The Satoyama</h2>
+    <p class="sec-lead">Woodland, fields and sea, managed as one living system — recognised by the UN, and kept alive by trained newcomers.</p>
+
+    <div class="spots">
+      <article class="spot" id="spot-7">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">GIAHS · FAO</span>
+            <h3>A Landscape the World Chose to Keep</h3>
+            <p class="teaser">In 2011 the UN named Noto's satoyama and satoumi a world agricultural heritage.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of terraced fields between woodland and the sea"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of terraced fields between woodland and the sea"><rect width="240" height="160" fill="#dff3ff"/><circle cx="34" cy="30" r="15" fill="#ffd94d"/><path d="M0 66 Q120 50 240 66 L240 84 Q120 68 0 84 Z" fill="#8fce6e"/><path d="M0 92 Q120 78 240 92 L240 110 Q120 96 0 110 Z" fill="#7ab648"/><path d="M0 118 Q120 106 240 118 L240 134 Q120 122 0 134 Z" fill="#5da24e"/><rect y="138" width="240" height="22" fill="#7ec8e3"/><path d="M14 149 q10 -6 20 0 q10 6 20 0 M96 152 q10 -6 20 0 q10 6 20 0 M180 149 q10 -6 20 0 q10 6 20 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#1e6b38"><polygon points="196,26 184,58 208,58"/><polygon points="196,38 181,64 211,64"/></g><g fill="#2f7d46"><polygon points="168,34 158,60 178,60"/><polygon points="168,44 155,65 181,65"/></g></svg>
+            <p>In June 2011, the FAO designated "Noto's Satoyama and Satoumi" a Globally Important Agricultural Heritage System (GIAHS) — the first such designation in a developed country, shared with Sado Island. It honours a living system where managed woodland, terraced fields and the sea sustain one another, and traditions like the Aenokoto rite survive.</p>
+            <p class="src-line">Source: Ministry of Agriculture, Forestry and Fisheries (MAFF), GIAHS materials</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-8">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">KANAZAWA UNIVERSITY</span>
+            <h3>Training New Keepers of the Hills</h3>
+            <p class="teaser">A university program turns city newcomers into Noto's next satoyama leaders.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a young seedling sprouting at sunrise"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a young seedling sprouting at sunrise"><rect width="240" height="160" fill="#eaf7ff"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><line x1="40" y1="14" x2="40" y2="26"/><line x1="18" y1="30" x2="28" y2="37"/><line x1="62" y1="30" x2="52" y2="37"/></g><circle cx="40" cy="48" r="15" fill="#ffd94d"/><path d="M0 160 L0 118 L90 92 L150 118 L240 96 L240 160 Z" fill="#bfe3a8"/><path d="M58 142 a62 20 0 0 1 124 0 Z" fill="#96622e"/><path d="M120 140 v-38" stroke="#2f7d46" stroke-width="5" stroke-linecap="round"/><ellipse cx="97" cy="88" rx="25" ry="12" fill="#43a05c" transform="rotate(-28 97 88)"/><ellipse cx="143" cy="88" rx="25" ry="12" fill="#5da24e" transform="rotate(28 143 88)"/></svg>
+            <p>Since 2007, Kanazawa University's Noto Satoyama Meister program has trained young people — locals and city migrants alike — in eco-friendly farming and forestry over two years in Noto. Its first phase produced 62 graduates, and 14 newcomers from outside Noto settled there to work the land.</p>
+            <p class="src-line">Source: Kanazawa University, Satoyama-Satoumi Project</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="people">
+    <h2>People &amp; Recovery</h2>
+    <p class="sec-lead">Fewer hands tend these forests every year. Then, on 1 January 2024, the ground itself moved. This is forestry's road back.</p>
+
+    <div class="spots">
+      <article class="spot" id="spot-9">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">ISHIKAWA</span>
+            <h3>Half the Hands It Used to Have</h3>
+            <p class="teaser">Ishikawa's forestry workforce has halved in 20 years. The answer: new blood and drones.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a survey drone flying over a forest canopy"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a survey drone flying over a forest canopy"><rect width="240" height="160" fill="#dff3ff"/><g fill="#5da24e"><circle cx="18" cy="142" r="30"/><circle cx="66" cy="132" r="36"/><circle cx="120" cy="142" r="32"/><circle cx="174" cy="132" r="36"/><circle cx="224" cy="142" r="30"/></g><g fill="#7ab648"><circle cx="42" cy="150" r="24"/><circle cx="96" cy="150" r="26"/><circle cx="148" cy="150" r="24"/><circle cx="200" cy="150" r="26"/></g><g stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"><line x1="118" y1="58" x2="88" y2="46"/><line x1="122" y1="58" x2="152" y2="46"/><line x1="118" y1="64" x2="88" y2="76"/><line x1="122" y1="64" x2="152" y2="76"/></g><g fill="#6b7a6b"><ellipse cx="84" cy="44" rx="13" ry="3.6"/><ellipse cx="156" cy="44" rx="13" ry="3.6"/><ellipse cx="84" cy="78" rx="13" ry="3.6"/><ellipse cx="156" cy="78" rx="13" ry="3.6"/></g><rect x="103" y="52" width="34" height="15" rx="5" fill="#3a4a3a"/><circle cx="120" cy="72" r="4.5" fill="#e8641e"/><path d="M96 92 a34 34 0 0 1 48 0 M104 100 a22 22 0 0 1 32 0" stroke="#2f7d46" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <p>Ishikawa's forestry workforce has halved in twenty years, to around 480 people — even as the need for thinning grows. The prefecture now recruits newcomers through long-term work placements, and trains operators in smart forestry: drones that survey the stands, and ICT-guided harvesters that cut with precision.</p>
+            <p class="src-line">Source: Ishikawa Prefecture, Forest Environment Transfer Tax case studies (FY2022)</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-10">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">2024 EARTHQUAKE</span>
+            <h3>When the Mountains Moved</h3>
+            <p class="teaser">The 2024 earthquake scarred Noto's forests — 340 slope failures, one 40 hectares wide.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a mountain slope with a landslide scar"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a mountain slope with a landslide scar"><rect width="240" height="160" fill="#eef2ee"/><polygon points="0,160 0,86 78,28 148,64 240,38 240,160" fill="#7d8f74"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#a9743a" stroke-width="11" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M98 44 L86 68 L102 90 L88 118 L100 142" stroke="#5b4632" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(42 52 132)"><rect x="46" y="104" width="9" height="42" fill="#7a4a21"/><circle cx="50" cy="98" r="17" fill="#5da24e"/></g><g fill="#9aa39c"><circle cx="182" cy="148" r="9"/><circle cx="206" cy="152" r="7"/><circle cx="152" cy="153" r="6"/></g></svg>
+            <p>The January 2024 Noto Peninsula earthquake tore through the region's forests. Ishikawa Prefecture recorded 340 slope collapses — the largest about 40 hectares, in Wajima. Forest roads, the only way into most stands, were damaged at 1,978 points along 228 routes in Oku-Noto's two cities and two towns.</p>
+            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-11">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">WAJIMA</span>
+            <h3>The Back Roads That Became Lifelines</h3>
+            <p class="teaser">Built for timber trucks, Noto's forest roads carried whole villages through the disaster.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a winding forest road with a small truck"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a winding forest road with a small truck"><rect width="240" height="160" fill="#dff3ff"/><polygon points="0,160 0,30 96,64 84,160" fill="#5da24e"/><polygon points="240,160 240,20 150,58 162,160" fill="#7ab648"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#cfd4d1" stroke-width="19" fill="none"/><path d="M122 160 C 92 122, 158 98, 128 60 C 112 38, 138 24, 130 2" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-dasharray="8 8"/><g><rect x="104" y="122" width="27" height="13" rx="2" fill="#e8641e"/><rect x="128" y="126" width="11" height="9" rx="2" fill="#ffb703"/><circle cx="112" cy="137" r="4" fill="#333"/><circle cx="130" cy="137" r="4" fill="#333"/></g><g fill="#1e6b38"><polygon points="36,44 24,84 48,84"/><polygon points="36,58 21,90 51,90"/></g><g fill="#2f7d46"><polygon points="206,52 195,86 217,86"/><polygon points="206,64 192,92 220,92"/></g></svg>
+            <p>When the quake and landslides closed the national and prefectural roads, some hamlets were cut off entirely. In Wajima, two forest roads — the Koike and Osawa lines — were cleared and opened as detours, carrying supplies and letting residents reach their homes. Phone companies also used forest roads to reach mountaintop base stations.</p>
+            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="spot" id="spot-12">
+        <details class="spot-acc">
+          <summary class="spot-head">
+            <span class="ward">NOTO FOREST COOPERATIVE</span>
+            <h3>First Chainsaws on the Scene</h3>
+            <p class="teaser">Its own office lay damaged — yet the Forest Cooperative was first out clearing roads.</p>
+            <svg class="thumb" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a fallen tree being cleared from a forest road"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
+          </summary>
+          <div class="spot-body">
+            <svg class="body-img" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a fallen tree being cleared from a forest road"><rect width="240" height="160" fill="#eaf7ff"/><rect y="126" width="240" height="34" fill="#b9c4bb"/><g fill="#2f7d46"><polygon points="30,20 16,66 44,66"/><polygon points="30,34 13,72 47,72"/></g><rect x="27" y="66" width="6" height="16" fill="#7a4a21"/><g fill="#1e6b38"><polygon points="212,26 199,68 225,68"/><polygon points="212,39 196,74 228,74"/></g><rect x="209" y="68" width="6" height="14" fill="#7a4a21"/><g transform="rotate(-5 112 114)"><rect x="24" y="104" width="168" height="20" rx="10" fill="#96622e"/></g><circle cx="204" cy="106" r="13" fill="#e8c890"/><circle cx="204" cy="106" r="6" fill="none" stroke="#b98d4f" stroke-width="2"/><polygon points="52,102 66,102 59,82" fill="#e8641e"/><rect x="54" y="93" width="10" height="4" fill="#ffffff"/></svg>
+            <p>The Noto Forest Cooperative, which tends forests across Oku-Noto, lost the use of its own building in the quake, and some of its staff had to evacuate. Even so, its remaining crews were among the first out — cutting fallen trees off blocked roads and felling damaged timber as the recovery began.</p>
+            <p class="src-line">Source: Ishikawa Prefecture, Noto Peninsula Earthquake Archive — Forestry Recovery</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>Noto Forestry Guide — an unofficial, fan-made page, born from a satoyama training stay in Noto.</p>
+    <p>Facts are checked against the public sources noted in each story. Illustrations are original artwork, not photographs of the actual places.</p>
+    <p>Made with respect for the people of Noto, who are still rebuilding.</p>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="spots.js"></script>
+<script>
+(function () {
+  // Open the target article when arriving via #spot-N (e.g. from the map page)
+  function openFromHash() {
+    if (!location.hash) return;
+    var el = document.querySelector(location.hash);
+    if (el) {
+      var d = el.querySelector('details');
+      if (d) d.open = true;
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  if (!window.L || !window.SPOTS) return;
+  var map = L.map('embed-map', { scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var legend = document.getElementById('embed-legend');
+  var bounds = [];
+  SPOTS.forEach(function (s) {
+    var color = s.color || '#2f7d46';
+    if (legend) {
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = '<span class="dot" style="background:' + color + '"></span>' + s.name;
+      legend.appendChild(chip);
+    }
+    var icon = L.divIcon({
+      className: '',
+      html: '<div class="pin" style="background:' + color + '"></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 28],
+      popupAnchor: [0, -26]
+    });
+    var pop =
+      '<span class="pop-ward" style="background:' + color + '">' + s.area + '</span>' +
+      '<div class="pop-name">' + s.name + '</div>' +
+      '<p class="pop-desc">' + s.desc + '</p>' +
+      '<a class="pop-link" href="' + s.anchor + '">Read the story →</a>' +
+      (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
+    L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
+    bounds.push([s.lat, s.lng]);
+  });
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [26, 26] });
+  } else {
+    map.setView([37.3, 137.0], 9);
+  }
+})();
+</script>
+</body>
+</html>
