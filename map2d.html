@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noto Forestry 2D Map — Noto Forestry Guide</title>
+<title>能登の林業 2Dマップ ― 能登の林業ガイド</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<meta name="description" content="Pin map of the story locations in the Noto Forestry Guide: Wajima, Anamizu, Nanao, Noto Town and Suzu. Pins are placed only where the location was confirmed from published sources.">
+<meta name="description" content="能登の林業ガイドの記事の舞台を示すピンマップ。輪島市・穴水町・七尾市・能登町・珠洲市。ピンは公表された情報で位置を確認できた場所だけに置いています。">
 <style>
   :root {
     --ink: #243322;
@@ -65,13 +65,13 @@
 </head>
 <body>
   <header>
-    <a class="back" href="index.html">← Back to the Noto Forestry Guide</a>
-    <h1>🗺️ Noto Forestry 2D Map</h1>
-    <p>Tap a pin to jump to its story. Pins mark the towns and cities where each story is rooted.</p>
+    <a class="back" href="index.html">← 能登の林業ガイドへ戻る</a>
+    <h1>🗺️ 能登の林業 2Dマップ</h1>
+    <p>ピンをタップすると記事へ移動します。ピンは各記事の舞台となった市町を示しています。</p>
   </header>
   <div class="legend" id="legend"></div>
-  <div id="map" aria-label="Map of the Noto Peninsula forestry locations"></div>
-  <footer>Map data © OpenStreetMap contributors / Pins are placed only where the location was confirmed from published sources (municipality reference points).</footer>
+  <div id="map" aria-label="能登半島の林業スポットの地図"></div>
+  <footer>地図データ © OpenStreetMap contributors ／ ピンは公表された情報（市町の代表点）で位置を確認できた場所だけに置いています。</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="spots.js"></script>
@@ -104,7 +104,7 @@
       '<span class="pop-ward" style="background:' + color + '">' + s.area + '</span>' +
       '<div class="pop-name">' + s.name + '</div>' +
       '<p class="pop-desc">' + s.desc + '</p>' +
-      '<a class="pop-link" href="index.html' + s.anchor + '">Read the story →</a>' +
+      '<a class="pop-link" href="index.html' + s.anchor + '">記事を読む →</a>' +
       (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
     L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
     bounds.push([s.lat, s.lng]);
